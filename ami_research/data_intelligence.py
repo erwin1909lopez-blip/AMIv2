@@ -1,4 +1,4 @@
-"""Data Intelligence: carga de datos OHLCV (Testnet/Mainnet/sintético), features causales y splits walk-forward."""
+"""Data Intelligence: carga multi-fuente (klines, trades, order book, funding, basis, cross-asset), features causales y splits walk-forward."""
 
 from __future__ import annotations
 
@@ -26,6 +26,21 @@ FEATURE_COLS = [
     "skew_24",
 ]
 
+MULTIMODAL_FEATURE_COLS = FEATURE_COLS + [
+    "taker_buy_ratio",
+    "trade_intensity_z",
+    "funding_rate_bps",
+    "basis_bps",
+    "cross_ret_1",
+    "cross_corr_24",
+    "spread_bps",
+    "book_imbalance",
+]
+
+
+def _fapi_base(testnet: bool) -> str:
+    return "https://testnet.binancefuture.com" if testnet else "https://fapi.binance.com"
+
 
 def fetch_binance_klines(
     symbol: str = "BTCUSDT",
@@ -34,12 +49,12 @@ def fetch_binance_klines(
     testnet: bool = True,
     timeout: int = 10,
 ) -> Optional[pd.DataFrame]:
-    """Fetch OHLCV klines from Binance Futures Testnet (or Mainnet). Returns None if unreachable."""
-    base_url = (
-        "https://testnet.binancefuture.com/fapi/v1/klines"
-        if testnet
-        else "https://fapi.binance.com/fapi/v1/klines"
-    )
+    """
+    Fetch OHLCV + order-flow klines from Binance Futures Testnet (or Mainnet).
+    Preserves quote_volume, trades, taker_buy_base, taker_buy_quote for microstructure features.
+    Returns None if unreachable.
+    """
+    base_url = f"{_fapi_base(testnet)}/fapi/v1/klines"
     all_rows: List[list] = []
     remaining = int(limit)
     end_time: Optional[int] = None
@@ -87,11 +102,213 @@ def fetch_binance_klines(
             "ignore",
         ],
     )
-    for col in ["open", "high", "low", "close", "volume"]:
+    for col in ["open", "high", "low", "close", "volume", "quote_volume", "trades", "taker_buy_base", "taker_buy_quote"]:
         df[col] = df[col].astype(np.float64)
     df["timestamp"] = pd.to_datetime(df["open_time"], unit="ms", utc=True)
     df = df.drop_duplicates(subset=["open_time"]).sort_values("open_time").reset_index(drop=True)
-    return df[["timestamp", "open", "high", "low", "close", "volume"]]
+    return df[["timestamp", "open", "high", "low", "close", "volume", "quote_volume", "trades", "taker_buy_base", "taker_buy_quote"]]
+
+
+def fetch_binance_funding_history(
+    symbol: str = "BTCUSDT",
+    limit: int = 500,
+    testnet: bool = True,
+    timeout: int = 10,
+) -> Optional[pd.DataFrame]:
+    """Fetch historical funding rates and mark prices from Binance Futures."""
+    url = f"{_fapi_base(testnet)}/fapi/v1/fundingRate"
+    try:
+        resp = requests.get(url, params={"symbol": symbol, "limit": min(int(limit), 1000)}, timeout=timeout)
+        resp.raise_for_status()
+        data = resp.json()
+        if not data:
+            return None
+        df = pd.DataFrame(data)
+        df["timestamp"] = pd.to_datetime(df["fundingTime"].astype(np.int64), unit="ms", utc=True)
+        df["funding_rate_bps"] = df["fundingRate"].astype(np.float64) * 1e4
+        df["mark_price"] = pd.to_numeric(df.get("markPrice", np.nan), errors="coerce")
+        return df[["timestamp", "funding_rate_bps", "mark_price"]].sort_values("timestamp").reset_index(drop=True)
+    except Exception:
+        return None
+
+
+def fetch_binance_orderbook_snapshot(
+    symbol: str = "BTCUSDT",
+    limit: int = 50,
+    testnet: bool = True,
+    timeout: int = 10,
+) -> Optional[Dict[str, float]]:
+    """Fetch live L2 order book depth snapshot and compute spread_bps & top-of-book imbalance."""
+    url = f"{_fapi_base(testnet)}/fapi/v1/depth"
+    try:
+        resp = requests.get(url, params={"symbol": symbol, "limit": int(limit)}, timeout=timeout)
+        resp.raise_for_status()
+        data = resp.json()
+        bids = data.get("bids", [])
+        asks = data.get("asks", [])
+        if not bids or not asks:
+            return None
+        best_bid = float(bids[0][0])
+        best_ask = float(asks[0][0])
+        mid = 0.5 * (best_bid + best_ask)
+        spread_bps = ((best_ask - best_bid) / max(mid, 1e-8)) * 1e4
+        bid_usd = sum(float(p) * float(q) for p, q in bids[:20])
+        ask_usd = sum(float(p) * float(q) for p, q in asks[:20])
+        imbalance = (bid_usd - ask_usd) / max(bid_usd + ask_usd, 1e-8)
+        return {
+            "spread_bps": float(spread_bps),
+            "book_imbalance": float(imbalance),
+            "bid_depth_usd": float(bid_usd),
+            "ask_depth_usd": float(ask_usd),
+        }
+    except Exception:
+        return None
+
+
+def fetch_binance_premium_index(
+    symbol: str = "BTCUSDT",
+    testnet: bool = True,
+    timeout: int = 10,
+) -> Optional[Dict[str, float]]:
+    """Fetch live mark price, index price, basis_bps, and last funding rate."""
+    url = f"{_fapi_base(testnet)}/fapi/v1/premiumIndex"
+    try:
+        resp = requests.get(url, params={"symbol": symbol}, timeout=timeout)
+        resp.raise_for_status()
+        data = resp.json()
+        mark_p = float(data["markPrice"])
+        index_p = float(data["indexPrice"])
+        basis_bps = ((mark_p - index_p) / max(index_p, 1e-8)) * 1e4
+        return {
+            "mark_price": mark_p,
+            "index_price": index_p,
+            "basis_bps": float(basis_bps),
+            "last_funding_bps": float(data.get("lastFundingRate", 0.0)) * 1e4,
+        }
+    except Exception:
+        return None
+
+
+def fetch_binance_agg_trades(
+    symbol: str = "BTCUSDT",
+    limit: int = 500,
+    testnet: bool = True,
+    timeout: int = 10,
+) -> Optional[Dict[str, float]]:
+    """Fetch recent aggregated trades and compute taker buy ratio & trade size dispersion."""
+    url = f"{_fapi_base(testnet)}/fapi/v1/aggTrades"
+    try:
+        resp = requests.get(url, params={"symbol": symbol, "limit": min(int(limit), 1000)}, timeout=timeout)
+        resp.raise_for_status()
+        data = resp.json()
+        if not data:
+            return None
+        qty = np.array([float(t["q"]) for t in data], dtype=np.float64)
+        is_buyer_maker = np.array([bool(t["m"]) for t in data], dtype=bool)
+        # m=True means buyer is maker => taker is seller; m=False => taker is buyer
+        taker_buy_vol = float(np.sum(qty[~is_buyer_maker]))
+        total_vol = float(np.sum(qty))
+        return {
+            "agg_taker_buy_ratio": (taker_buy_vol / max(total_vol, 1e-8)) - 0.5,
+            "agg_trade_count": float(len(data)),
+            "agg_avg_size": float(np.mean(qty)),
+        }
+    except Exception:
+        return None
+
+
+def fetch_multimodal_market_data(
+    symbol: str = "BTCUSDT",
+    cross_symbol: str = "ETHUSDT",
+    interval: str = "15m",
+    limit: int = 1500,
+    testnet: bool = True,
+) -> Tuple[pd.DataFrame, Dict[str, str]]:
+    """
+    Carga un panel multi-fuente causal (klines + order flow + funding histórico +
+    cross-asset + snapshot L2/premium/aggTrades) y registra explícitamente la procedencia
+    de cada fuente sin fabricar observaciones faltantes.
+    """
+    provenance: Dict[str, str] = {}
+    primary = fetch_binance_klines(symbol=symbol, interval=interval, limit=limit, testnet=testnet)
+    if primary is None or len(primary) < 200:
+        mins = {"5m": 5, "15m": 15, "1h": 60}.get(interval, 15)
+        synth = generate_synthetic_ohlcv(n_bars=limit, seed=42, interval_minutes=mins)
+        provenance = {
+            "klines_orderflow": "SYNTHETIC_OFFLINE",
+            "funding_history": "SYNTHETIC_OFFLINE",
+            "cross_asset": "SYNTHETIC_OFFLINE",
+            "order_book_l2": "SYNTHETIC_OFFLINE",
+            "premium_basis": "SYNTHETIC_OFFLINE",
+            "agg_trades": "SYNTHETIC_OFFLINE",
+            "open_interest_hist": "UNAVAILABLE",
+            "macro_news_onchain": "UNAVAILABLE",
+        }
+        return synth, provenance
+
+    df = primary.copy()
+    provenance["klines_orderflow"] = "LIVE_TESTNET" if testnet else "LIVE_MAINNET"
+
+    # 1. Causal historical funding rate + mark price merge_asof (backward only)
+    funding_df = fetch_binance_funding_history(symbol=symbol, limit=1000, testnet=testnet)
+    if funding_df is not None and not funding_df.empty:
+        df = pd.merge_asof(
+            df.sort_values("timestamp"),
+            funding_df.sort_values("timestamp"),
+            on="timestamp",
+            direction="backward",
+        )
+        df["funding_rate_bps"] = df["funding_rate_bps"].ffill().fillna(0.0)
+        df["basis_bps"] = np.where(
+            np.isfinite(df["mark_price"]),
+            ((df["mark_price"] - df["close"]) / df["close"].clip(lower=1e-8)) * 1e4,
+            0.0,
+        )
+        provenance["funding_history"] = "LIVE_TESTNET" if testnet else "LIVE_MAINNET"
+    else:
+        df["funding_rate_bps"] = np.nan
+        df["basis_bps"] = np.nan
+        provenance["funding_history"] = "UNAVAILABLE"
+
+    # 2. Cross-asset (e.g. ETHUSDT) causal merge
+    cross_df = fetch_binance_klines(symbol=cross_symbol, interval=interval, limit=limit, testnet=testnet)
+    if cross_df is not None and not cross_df.empty:
+        cross_sub = cross_df[["timestamp", "close"]].rename(columns={"close": "cross_close"})
+        df = pd.merge_asof(
+            df.sort_values("timestamp"),
+            cross_sub.sort_values("timestamp"),
+            on="timestamp",
+            direction="backward",
+        )
+        provenance["cross_asset"] = f"LIVE_{cross_symbol}"
+    else:
+        df["cross_close"] = np.nan
+        provenance["cross_asset"] = "UNAVAILABLE"
+
+    # 3. Live L2 depth & premium index (attached to latest bar only; historical L2 not fabricated)
+    ob = fetch_binance_orderbook_snapshot(symbol=symbol, limit=50, testnet=testnet)
+    df["spread_bps"] = np.nan
+    df["book_imbalance"] = np.nan
+    if ob is not None:
+        df.loc[df.index[-1], "spread_bps"] = ob["spread_bps"]
+        df.loc[df.index[-1], "book_imbalance"] = ob["book_imbalance"]
+        provenance["order_book_l2"] = "LIVE_LATEST_SNAPSHOT"
+    else:
+        provenance["order_book_l2"] = "UNAVAILABLE"
+
+    prem = fetch_binance_premium_index(symbol=symbol, testnet=testnet)
+    if prem is not None:
+        df.loc[df.index[-1], "basis_bps"] = prem["basis_bps"]
+        provenance["premium_basis"] = "LIVE_LATEST_SNAPSHOT"
+    else:
+        provenance["premium_basis"] = "UNAVAILABLE"
+
+    agg = fetch_binance_agg_trades(symbol=symbol, limit=500, testnet=testnet)
+    provenance["agg_trades"] = "LIVE_LATEST_SNAPSHOT" if agg is not None else "UNAVAILABLE"
+    provenance["open_interest_hist"] = "UNAVAILABLE"
+    provenance["macro_news_onchain"] = "UNAVAILABLE"
+
+    return df.reset_index(drop=True), provenance
 
 
 def generate_synthetic_ohlcv(
@@ -101,12 +318,11 @@ def generate_synthetic_ohlcv(
     interval_minutes: int = 15,
 ) -> pd.DataFrame:
     """
-    Deterministic regime-switching OHLCV generator (heavy tails, volatility clustering,
-    momentum + mean-reversion regimes) for reproducible offline research & tests.
+    Deterministic regime-switching multi-modal market generator (OHLCV + order flow,
+    funding, basis, L2 spread/imbalance and cross-asset series) for offline research & tests.
     """
     rng = np.random.default_rng(seed)
     regimes = np.zeros(n_bars, dtype=np.int64)
-    # 0 = low-vol mean-reversion, 1 = trending, 2 = high-vol turbulent
     trans = np.array(
         [
             [0.95, 0.03, 0.02],
@@ -144,6 +360,18 @@ def generate_synthetic_ohlcv(
     high = np.maximum(open_p, close) + spread
     low = np.minimum(open_p, close) - spread
     volume = (1000.0 + 4000.0 * (np.abs(log_rets) / 0.003)) * rng.lognormal(0.0, 0.35, size=n_bars)
+    quote_volume = volume * close
+    trades = np.maximum(50.0, volume * rng.uniform(1.5, 4.0, size=n_bars))
+
+    # Order flow & derivatives consistent with return & regime
+    buy_frac = np.clip(0.5 + 12.0 * log_rets + rng.normal(0.0, 0.05, size=n_bars), 0.1, 0.9)
+    taker_buy_base = volume * buy_frac
+    funding_rate_bps = np.clip(1.0 + 80.0 * pd.Series(log_rets).rolling(16, min_periods=1).mean().to_numpy() + rng.normal(0.0, 0.3, size=n_bars), -10.0, 15.0)
+    basis_bps = np.clip(funding_rate_bps * 1.5 + rng.normal(0.0, 1.0, size=n_bars), -20.0, 30.0)
+    spread_bps = np.clip(1.0 + np.where(regimes == 2, 2.5, 0.5) + np.abs(rng.normal(0.0, 0.5, size=n_bars)), 0.4, 20.0)
+    book_imbalance = np.clip(buy_frac - 0.5 + rng.normal(0.0, 0.08, size=n_bars), -0.9, 0.9)
+    cross_rets = 0.85 * log_rets + rng.normal(0.0, 0.0012, size=n_bars)
+    cross_close = (base_price * 0.06) * np.exp(np.cumsum(cross_rets))
 
     ts = pd.date_range("2026-01-01", periods=n_bars, freq=f"{interval_minutes}min", tz="UTC")
     return pd.DataFrame(
@@ -154,6 +382,14 @@ def generate_synthetic_ohlcv(
             "low": low,
             "close": close,
             "volume": volume,
+            "quote_volume": quote_volume,
+            "trades": trades,
+            "taker_buy_base": taker_buy_base,
+            "funding_rate_bps": funding_rate_bps,
+            "basis_bps": basis_bps,
+            "spread_bps": spread_bps,
+            "book_imbalance": book_imbalance,
+            "cross_close": cross_close,
         }
     )
 
@@ -164,9 +400,9 @@ def build_causal_dataset(
     min_deadband: float = 0.0004,
 ) -> pd.DataFrame:
     """
-    Build strictly causal features and 3-class target:
+    Build strictly causal features (price, volatility, microstructure, order-flow,
+    derivatives & cross-asset) and 3-class target:
       target_cls: 0 = down, 1 = flat, 2 = up.
-    Deadband is computed using causal rolling median of |ret_1| to avoid future leakage.
     """
     out = df.copy().reset_index(drop=True)
     close = out["close"]
@@ -220,6 +456,34 @@ def build_causal_dataset(
     out["vol_z_20"] = (out["volume"] - vol_ma20) / (vol_sd20 + 1e-8)
     out["skew_24"] = out["ret_1"].rolling(24, min_periods=12).skew().fillna(0.0)
 
+    # Multi-modal causal features (order flow, derivatives, cross-asset, L2)
+    if "taker_buy_base" in out.columns:
+        ratio = out["taker_buy_base"] / out["volume"].clip(lower=1e-8)
+        out["taker_buy_ratio"] = (ratio - 0.5).clip(-0.5, 0.5).fillna(0.0)
+    else:
+        out["taker_buy_ratio"] = 0.0
+
+    if "trades" in out.columns:
+        tr_ma = out["trades"].rolling(20, min_periods=5).mean()
+        tr_sd = out["trades"].rolling(20, min_periods=5).std().fillna(1.0)
+        out["trade_intensity_z"] = ((out["trades"] - tr_ma) / (tr_sd + 1e-8)).clip(-5.0, 5.0).fillna(0.0)
+    else:
+        out["trade_intensity_z"] = 0.0
+
+    out["funding_rate_bps"] = pd.to_numeric(out.get("funding_rate_bps", 0.0), errors="coerce").fillna(0.0)
+    out["basis_bps"] = pd.to_numeric(out.get("basis_bps", 0.0), errors="coerce").fillna(0.0)
+
+    if "cross_close" in out.columns and out["cross_close"].notna().sum() > 10:
+        cross_log = np.log(out["cross_close"].clip(lower=1e-8))
+        out["cross_ret_1"] = cross_log.diff(1).fillna(0.0)
+        out["cross_corr_24"] = out["ret_1"].rolling(24, min_periods=8).corr(out["cross_ret_1"]).fillna(0.0)
+    else:
+        out["cross_ret_1"] = 0.0
+        out["cross_corr_24"] = 0.0
+
+    out["spread_bps"] = pd.to_numeric(out.get("spread_bps", 0.0), errors="coerce").fillna(0.0)
+    out["book_imbalance"] = pd.to_numeric(out.get("book_imbalance", 0.0), errors="coerce").fillna(0.0)
+
     # Causal regime: 0 = low vol, 1 = normal/trend, 2 = high vol
     vr = out["vol_ratio"]
     out["regime"] = np.where(vr < 0.85, 0, np.where(vr > 1.25, 2, 1)).astype(np.int64)
@@ -241,7 +505,7 @@ def build_causal_dataset(
     ).astype(np.int64)
 
     out = out.iloc[65:-1].reset_index(drop=True)
-    for col in FEATURE_COLS:
+    for col in MULTIMODAL_FEATURE_COLS:
         out[col] = np.nan_to_num(out[col].to_numpy(dtype=np.float64), nan=0.0, posinf=0.0, neginf=0.0)
     return out
 
