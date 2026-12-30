@@ -146,45 +146,51 @@ class KalmanTrendSpecialist(BaseSpecialist):
     bot_id = "STA-003_kalman_trend"
     family = "state_space_kalman"
 
-    def __init__(self, q_level: float = 1e-5, q_vel: float = 2e-6, r_obs: float = 5e-5) -> None:
+    def __init__(self, q_level: float = 1e-5, q_vel: float = 5e-7, r_obs: float = 8e-5) -> None:
         self.q_level = q_level
         self.q_vel = q_vel
         self.r_obs = r_obs
         self.deadband = 0.0005
-        self.vel_scale_ = 0.4
+        self.vel_scale_ = 0.12
 
-    def fit(self, train_df: pd.DataFrame) -> "KalmanTrendSpecialist":
-        y = train_df["target_ret"].to_numpy(dtype=np.float64)
-        self.deadband = float(np.quantile(np.abs(y), 0.33))
-        return self
-
-    def predict(self, df: pd.DataFrame) -> SpecialistReport:
-        log_p = np.log(df["close"].to_numpy(dtype=np.float64))
+    def _run_filter(self, log_p: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         n = len(log_p)
         x = np.array([log_p[0], 0.0])  # [level, velocity]
         P = np.eye(2) * 1e-3
-        F = np.array([[1.0, 1.0], [0.0, 0.92]])
+        F = np.array([[1.0, 1.0], [0.0, 0.85]])
         Q = np.diag([self.q_level, self.q_vel])
         H = np.array([[1.0, 0.0]])
         R = np.array([[self.r_obs]])
 
-        mu = np.zeros(n, dtype=np.float64)
+        vel = np.zeros(n, dtype=np.float64)
         unc = np.zeros(n, dtype=np.float64)
         for i in range(n):
-            # Predict
             x_pred = F @ x
             P_pred = F @ P @ F.T + Q
-            mu[i] = float(x_pred[1] * self.vel_scale_)
+            vel[i] = float(x_pred[1])
             unc[i] = float(np.sqrt(max(P_pred[0, 0] + self.r_obs, 1e-7)))
-            # Update
             y_obs = log_p[i] - (H @ x_pred)[0]
             S = (H @ P_pred @ H.T + R)[0, 0]
             K = (P_pred @ H.T)[:, 0] / S
             x = x_pred + K * y_obs
             P = (np.eye(2) - np.outer(K, H[0])) @ P_pred
+        return vel, unc
 
-        sigma = np.maximum(0.5 * unc + 0.5 * df["vol_12"].to_numpy(dtype=np.float64), 0.0008)
-        probs = _gaussian_to_3class(mu, sigma, self.deadband)
+    def fit(self, train_df: pd.DataFrame) -> "KalmanTrendSpecialist":
+        y = train_df["target_ret"].to_numpy(dtype=np.float64)
+        log_p = np.log(train_df["close"].to_numpy(dtype=np.float64))
+        vel, _ = self._run_filter(log_p)
+        denom = float(np.sum(vel**2)) + 1e-6
+        self.vel_scale_ = float(np.clip(np.sum(vel * y) / denom, -0.35, 0.35))
+        self.deadband = float(np.quantile(np.abs(y), 0.33))
+        return self
+
+    def predict(self, df: pd.DataFrame) -> SpecialistReport:
+        log_p = np.log(df["close"].to_numpy(dtype=np.float64))
+        vel, unc = self._run_filter(log_p)
+        mu = vel * self.vel_scale_
+        sigma = np.maximum(0.4 * unc + 0.7 * df["vol_12"].to_numpy(dtype=np.float64), 0.0010)
+        probs = _gaussian_to_3class(mu, sigma, self.deadband, df_t=5.0)
         return SpecialistReport(
             bot_id=self.bot_id,
             family=self.family,
@@ -201,17 +207,17 @@ class BayesianNIGSpecialist(BaseSpecialist):
     bot_id = "STA-014_bayesian_nig"
     family = "bayesian_conjugate"
 
-    def __init__(self, decay: float = 0.985) -> None:
+    def __init__(self, decay: float = 0.992) -> None:
         self.decay = decay
         self.mu0 = 0.0
-        self.kappa0 = 10.0
-        self.alpha0 = 3.0
+        self.kappa0 = 25.0
+        self.alpha0 = 4.0
         self.beta0 = 1e-5
         self.deadband = 0.0005
 
     def fit(self, train_df: pd.DataFrame) -> "BayesianNIGSpecialist":
         y = train_df["target_ret"].to_numpy(dtype=np.float64)
-        self.mu0 = float(np.mean(y)) * 0.25
+        self.mu0 = float(np.mean(y)) * 0.15
         self.beta0 = float(np.var(y) * self.alpha0)
         self.deadband = float(np.quantile(np.abs(y), 0.33))
         return self
@@ -346,7 +352,7 @@ class ARRidgeSpecialist(BaseSpecialist):
     bot_id = "QNT-007_ar_ridge"
     family = "autoregressive_ridge"
 
-    def __init__(self, alpha: float = 10.0) -> None:
+    def __init__(self, alpha: float = 45.0) -> None:
         self.alpha = alpha
         self.model = Ridge(alpha=alpha)
         self.cols = ["ret_1", "ret_3", "ret_6", "ret_12", "ema_diff_12_48", "vol_ratio"]
@@ -365,8 +371,8 @@ class ARRidgeSpecialist(BaseSpecialist):
     def predict(self, df: pd.DataFrame) -> SpecialistReport:
         X = df[self.cols].to_numpy(dtype=np.float64)
         mu = self.model.predict(X)
-        sigma = np.maximum(0.5 * self.resid_std_ + 0.5 * df["vol_12"].to_numpy(dtype=np.float64), 0.0007)
-        probs = _gaussian_to_3class(mu, sigma, self.deadband)
+        sigma = np.maximum((0.55 * self.resid_std_ + 0.55 * df["vol_12"].to_numpy(dtype=np.float64)), 0.0009)
+        probs = _gaussian_to_3class(mu, sigma, self.deadband, df_t=5.5)
         return SpecialistReport(
             bot_id=self.bot_id,
             family=self.family,

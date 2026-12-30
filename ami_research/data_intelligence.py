@@ -195,6 +195,26 @@ def build_causal_dataset(
     out["ema_diff_12_48"] = (ema12 - ema48) / (close + 1e-8)
 
     out["range_pct"] = (out["high"] - out["low"]) / (close + 1e-8)
+    hl_span = (out["high"] - out["low"]).clip(lower=1e-8)
+    out["clv"] = ((2.0 * close - out["high"] - out["low"]) / hl_span).clip(-1.0, 1.0)
+    out["body_ratio"] = ((close - out["open"]) / hl_span).clip(-1.0, 1.0)
+
+    dollar_vol = (out["volume"] * close).clip(lower=1e-6)
+    raw_amihud = out["ret_1"].abs() / dollar_vol
+    amihud_ma = raw_amihud.rolling(24, min_periods=6).mean().clip(lower=1e-12)
+    out["amihud_illiq"] = (raw_amihud / amihud_ma).clip(0.0, 10.0).fillna(1.0)
+
+    signed_vol = np.sign(out["ret_1"].fillna(0.0)) * out["volume"]
+    obv = signed_vol.cumsum()
+    obv_sd = obv.rolling(24, min_periods=6).std().clip(lower=1e-6)
+    out["obv_slope"] = ((obv - obv.rolling(12, min_periods=4).mean()) / obv_sd).clip(-5.0, 5.0).fillna(0.0)
+
+    log_hl = np.log((out["high"] / out["low"].clip(lower=1e-8)).clip(lower=1.0))
+    out["parkinson_vol"] = np.sqrt((log_hl**2).rolling(12, min_periods=4).mean() / (4.0 * np.log(2.0))).fillna(0.001)
+    out["vol_of_vol"] = out["vol_12"].rolling(24, min_periods=6).std().fillna(0.0005)
+    neg_ret = out["ret_1"].where(out["ret_1"] < 0.0, 0.0)
+    out["downside_vol"] = np.sqrt((neg_ret**2).rolling(24, min_periods=6).mean()).fillna(0.001)
+
     vol_ma20 = out["volume"].rolling(20, min_periods=5).mean()
     vol_sd20 = out["volume"].rolling(20, min_periods=5).std().fillna(1.0)
     out["vol_z_20"] = (out["volume"] - vol_ma20) / (vol_sd20 + 1e-8)

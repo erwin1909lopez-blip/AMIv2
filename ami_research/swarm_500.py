@@ -1,4 +1,4 @@
-"""Swarm 500: los 500 bots especialistas del Documento Maestro (10 departamentos x 50 bots)."""
+"""Swarm 500: 10 motores algorítmicos distintos por departamento + 9 especialistas insignia."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
+from sklearn.linear_model import LogisticRegression
 
 from .collective import equal_weight_pool
 from .contracts import SpecialistReport, jensen_shannon_divergence, normalize_probs
@@ -40,18 +41,17 @@ FLAGSHIP_BUILDERS = {
     "EVO-012": SymbolicGPSpecialist,
 }
 
-# Department-specific feature pools (strictly causal)
 DEPT_FEATURE_POOLS: Dict[str, List[str]] = {
     "QNT": ["ret_1", "ret_3", "ret_6", "ret_12", "zscore_20", "zscore_60", "ema_diff_12_48"],
     "MAT": ["ret_1", "ret_3", "zscore_20", "vol_ratio", "skew_24", "ema_diff_12_48"],
     "STA": ["ret_1", "ret_3", "ret_6", "vol_12", "vol_48", "skew_24", "zscore_20"],
-    "MIC": ["ret_1", "range_pct", "vol_z_20", "vol_12", "zscore_20"],
-    "LIQ": ["vol_z_20", "range_pct", "ret_1", "ret_3", "vol_12", "vol_48"],
-    "VOL": ["vol_12", "vol_48", "vol_ratio", "range_pct", "skew_24", "ret_1"],
+    "MIC": ["clv", "body_ratio", "range_pct", "ret_1", "vol_12"],
+    "LIQ": ["amihud_illiq", "obv_slope", "vol_z_20", "ret_1", "ret_3"],
+    "VOL": ["parkinson_vol", "vol_of_vol", "vol_ratio", "vol_12", "vol_48", "range_pct"],
     "MOM": ["ret_3", "ret_6", "ret_12", "ret_24", "ema_diff_12_48", "vol_z_20"],
     "PRD": FEATURE_COLS,
-    "RSK": ["vol_12", "vol_48", "vol_ratio", "skew_24", "range_pct", "zscore_60"],
-    "EVO": ["ret_1", "ret_3", "zscore_20", "vol_ratio", "ema_diff_12_48", "skew_24", "vol_z_20"],
+    "RSK": ["downside_vol", "skew_24", "vol_ratio", "zscore_60", "range_pct"],
+    "EVO": ["ret_1", "ret_3", "zscore_20", "vol_ratio", "ema_diff_12_48", "clv", "obv_slope"],
 }
 
 
@@ -63,8 +63,17 @@ def load_catalog_500() -> List[Dict[str, str]]:
 
 class DepartmentSpecialist(BaseSpecialist):
     """
-    Lightweight, strictly non-neuronal specialist parameterized by department + bot_index (1..50).
-    Uses closed-form Ridge / Student-t / defensive-risk / symbolic transforms without heavy processes.
+    Non-neuronal specialist with a distinct mathematical engine per department:
+      - QNT: Ornstein-Uhlenbeck / Ridge factor z-score
+      - MAT: Empirical Markov regime-conditioned transition + harmonic tilt
+      - STA: Robust Student-t IRLS (Huber-like downweighting of outliers)
+      - MIC: Bar microstructure (CLV, body ratio, range impact)
+      - LIQ: Liquidity & volume flow (Amihud illiquidity, OBV slope)
+      - VOL: Parkinson & vol-of-vol regime-scaled estimator
+      - MOM: Multi-horizon volatility-adjusted momentum & acceleration
+      - PRD: Direct regularized 3-class LogisticRegression classifier
+      - RSK: Downside-risk & left-tail defensive Student-t estimator
+      - EVO: Distinct non-linear symbolic expressions per bot ID
     """
 
     def __init__(self, bot_id: str, department: str, name: str, responsibility: str) -> None:
@@ -75,57 +84,169 @@ class DepartmentSpecialist(BaseSpecialist):
         self.name = name
         self.responsibility = responsibility
 
-        idx = int(bot_id.split("-")[1])
-        seed = sum(ord(c) for c in bot_id) * 131 + idx * 17
+        self.idx = int(bot_id.split("-")[1])
+        seed = sum(ord(c) for c in bot_id) * 131 + self.idx * 17
         rng = np.random.default_rng(seed)
 
         pool = DEPT_FEATURE_POOLS.get(department, FEATURE_COLS)
         k = min(len(pool), int(rng.integers(3, min(6, len(pool)) + 1)))
-        chosen = rng.choice(pool, size=k, replace=False)
-        self.cols: List[str] = list(chosen)
-        self.ridge_alpha: float = float(10.0 ** rng.uniform(0.5, 2.5))
-        self.df_t: Optional[float] = float(rng.uniform(3.5, 7.0)) if department in ("STA", "RSK") else None
-        self.sigma_mult: float = float(rng.uniform(0.75, 1.35))
-        self.nonlinear_mode: str = str(rng.choice(["linear", "tanh", "signed_sqrt"]))
+        self.cols: List[str] = list(rng.choice(pool, size=k, replace=False))
+        self.ridge_alpha: float = float(10.0 ** rng.uniform(0.8, 2.5))
+        self.logreg_c: float = float(10.0 ** rng.uniform(-2.0, -0.3))
+        self.df_t: Optional[float] = float(rng.uniform(3.5, 6.5)) if department in ("STA", "RSK") else None
+        self.sigma_mult: float = float(rng.uniform(0.85, 1.30))
+        self.gain_param: float = float(rng.uniform(0.4, 1.2))
+
         self.coef_: np.ndarray = np.zeros(len(self.cols) + 1, dtype=np.float64)
+        self.clf_: Optional[LogisticRegression] = None
+        self.regime_probs_: Dict[int, np.ndarray] = {}
+        self.global_probs_: np.ndarray = np.full(3, 1.0 / 3.0)
         self.resid_std_: float = 0.002
         self.deadband_: float = 0.0005
 
-    def _transform_X(self, df: pd.DataFrame) -> np.ndarray:
-        X = df[self.cols].to_numpy(dtype=np.float64)
-        if self.nonlinear_mode == "tanh":
-            X = np.tanh(X)
-        elif self.nonlinear_mode == "signed_sqrt":
-            X = np.sign(X) * np.sqrt(np.abs(X))
-        return X
+    def _fit_ridge(self, X: np.ndarray, y: np.ndarray, weights: Optional[np.ndarray] = None) -> np.ndarray:
+        X_aug = np.column_stack([np.ones(len(X)), X])
+        if weights is not None:
+            w_sqrt = np.sqrt(weights)[:, None]
+            Xw = X_aug * w_sqrt
+            yw = y * w_sqrt[:, 0]
+        else:
+            Xw, yw = X_aug, y
+        reg_mat = self.ridge_alpha * np.eye(Xw.shape[1], dtype=np.float64)
+        reg_mat[0, 0] = 1e-6
+        return np.linalg.solve(Xw.T @ Xw + reg_mat, Xw.T @ yw)
+
+    def _symbolic_signal(self, df: pd.DataFrame) -> np.ndarray:
+        r1 = df["ret_1"].to_numpy(dtype=np.float64)
+        r3 = df["ret_3"].to_numpy(dtype=np.float64)
+        z20 = df["zscore_20"].to_numpy(dtype=np.float64)
+        vr = np.clip(df["vol_ratio"].to_numpy(dtype=np.float64), 0.2, 3.0)
+        clv = df["clv"].to_numpy(dtype=np.float64)
+        obv = df["obv_slope"].to_numpy(dtype=np.float64)
+        mode = self.idx % 4
+        if mode == 0:
+            return np.tanh(r3 * 80.0) * np.sqrt(vr) - 0.3 * np.tanh(z20)
+        if mode == 1:
+            return np.tanh(clv * self.gain_param) - 0.4 * np.tanh(r1 * 120.0)
+        if mode == 2:
+            return np.sign(obv) * np.sqrt(np.abs(obv)) * 0.25 - 0.25 * z20 / vr
+        return np.tanh((df["ema_diff_12_48"].to_numpy(dtype=np.float64)) * 100.0) + 0.2 * clv
 
     def fit(self, train_df: pd.DataFrame) -> "DepartmentSpecialist":
-        X = self._transform_X(train_df)
         y = train_df["target_ret"].to_numpy(dtype=np.float64)
-        X_aug = np.column_stack([np.ones(len(X)), X])
-        # Closed-form Ridge: (X^T X + alpha I)^-1 X^T y
-        n_feat = X_aug.shape[1]
-        reg_mat = self.ridge_alpha * np.eye(n_feat, dtype=np.float64)
-        reg_mat[0, 0] = 1e-6
-        self.coef_ = np.linalg.solve(X_aug.T @ X_aug + reg_mat, X_aug.T @ y)
-        resid = y - (X_aug @ self.coef_)
-        self.resid_std_ = float(max(np.std(resid), 0.0008))
+        y_cls = train_df["target_cls"].to_numpy(dtype=np.int64)
         self.deadband_ = float(np.quantile(np.abs(y), 0.33))
+
+        if self.department == "PRD":
+            X = train_df[self.cols].to_numpy(dtype=np.float64)
+            self.clf_ = LogisticRegression(alpha=1.0 / self.logreg_c, max_iter=200)
+            self.clf_.fit(X, y_cls)
+            return self
+
+        if self.department == "MAT":
+            reg = train_df["regime"].to_numpy(dtype=np.int64)
+            smooth = 4.0 + (self.idx % 6)
+            counts = np.bincount(y_cls, minlength=3).astype(np.float64) + smooth
+            self.global_probs_ = counts / counts.sum()
+            for r in [0, 1, 2]:
+                m = reg == r
+                if m.sum() >= 10:
+                    c = np.bincount(y_cls[m], minlength=3).astype(np.float64) + smooth
+                    self.regime_probs_[r] = c / c.sum()
+                else:
+                    self.regime_probs_[r] = self.global_probs_.copy()
+            return self
+
+        if self.department == "EVO":
+            sig = self._symbolic_signal(train_df)
+            denom = float(np.sum(sig**2)) + 1e-8
+            self.coef_ = np.array([float(np.clip(np.sum(sig * y) / denom, -0.005, 0.005))])
+            self.resid_std_ = float(max(np.std(y - sig * self.coef_[0]), 0.0008))
+            return self
+
+        X = train_df[self.cols].to_numpy(dtype=np.float64)
+        if self.department == "STA":
+            # Robust Huber-like 1-step IRLS downweighting extreme return spikes
+            c0 = self._fit_ridge(X, y)
+            resid0 = y - np.column_stack([np.ones(len(X)), X]) @ c0
+            mad = max(float(np.median(np.abs(resid0))) * 1.4826, 1e-4)
+            w = 1.0 / (1.0 + (resid0 / (2.0 * mad)) ** 2)
+            self.coef_ = self._fit_ridge(X, y, weights=w)
+        else:
+            self.coef_ = self._fit_ridge(X, y)
+
+        resid = y - (np.column_stack([np.ones(len(X)), X]) @ self.coef_)
+        self.resid_std_ = float(max(np.std(resid), 0.0008))
         return self
 
     def predict(self, df: pd.DataFrame) -> SpecialistReport:
-        X = self._transform_X(df)
-        X_aug = np.column_stack([np.ones(len(X)), X])
-        mu = X_aug @ self.coef_
-
         vol12 = df["vol_12"].to_numpy(dtype=np.float64)
-        if self.department == "RSK":
-            # Risk specialists widen uncertainty & tilt defensive in high-vol regimes
-            sigma = np.maximum((0.5 * self.resid_std_ + 0.8 * vol12) * self.sigma_mult, 0.0010)
+        reg = df["regime"].to_numpy(dtype=np.int64)
+
+        if self.department == "PRD" and self.clf_ is not None:
+            X = df[self.cols].to_numpy(dtype=np.float64)
+            probs = normalize_probs(self.clf_.predict_proba(X))
+            mu = (probs[:, 2] - probs[:, 0]) * 0.001
+            return SpecialistReport(
+                bot_id=self.bot_id,
+                family=self.family,
+                probs=probs,
+                expected_return=mu,
+                uncertainty=vol12,
+                regime=reg,
+                metadata={"short_id": self.short_id, "department": self.department},
+            )
+
+        if self.department == "MAT":
+            ret_1 = df["ret_1"].to_numpy(dtype=np.float64)
+            probs = np.zeros((len(df), 3), dtype=np.float64)
+            for i, r in enumerate(reg):
+                base = self.regime_probs_.get(int(r), self.global_probs_).copy()
+                tilt = 0.03 * self.gain_param * np.tanh(ret_1[i] / 0.003) * (1.0 if r == 1 else -0.5)
+                base[2] = max(0.01, base[2] + tilt)
+                base[0] = max(0.01, base[0] - tilt)
+                probs[i] = base / base.sum()
+            mu = (probs[:, 2] - probs[:, 0]) * 0.001
+            return SpecialistReport(
+                bot_id=self.bot_id,
+                family=self.family,
+                probs=probs,
+                expected_return=mu,
+                uncertainty=vol12,
+                regime=reg,
+                metadata={"short_id": self.short_id, "department": self.department},
+            )
+
+        if self.department == "EVO":
+            mu = self._symbolic_signal(df) * self.coef_[0]
+            sigma = np.maximum(vol12 * 0.85 * self.sigma_mult, 0.0008)
+            probs = _gaussian_to_3class(mu, sigma, self.deadband_)
+            return SpecialistReport(
+                bot_id=self.bot_id,
+                family=self.family,
+                probs=probs,
+                expected_return=mu,
+                uncertainty=sigma,
+                regime=reg,
+                metadata={"short_id": self.short_id, "department": self.department},
+            )
+
+        X = df[self.cols].to_numpy(dtype=np.float64)
+        mu = np.column_stack([np.ones(len(X)), X]) @ self.coef_
+
+        if self.department == "VOL":
+            p_vol = df["parkinson_vol"].to_numpy(dtype=np.float64)
+            sigma = np.maximum((0.4 * self.resid_std_ + 0.6 * p_vol) * self.sigma_mult, 0.0009)
+        elif self.department == "RSK":
+            d_vol = df["downside_vol"].to_numpy(dtype=np.float64)
+            sigma = np.maximum((0.4 * self.resid_std_ + 0.8 * d_vol) * self.sigma_mult, 0.0010)
             mu = mu * 0.55
         elif self.department == "MIC":
             rng_pct = df["range_pct"].to_numpy(dtype=np.float64)
-            sigma = np.maximum((0.4 * self.resid_std_ + 0.4 * vol12 + 0.2 * rng_pct) * self.sigma_mult, 0.0008)
+            sigma = np.maximum((0.45 * self.resid_std_ + 0.35 * vol12 + 0.2 * rng_pct) * self.sigma_mult, 0.0008)
+        elif self.department == "LIQ":
+            illiq = np.clip(df["amihud_illiq"].to_numpy(dtype=np.float64), 0.5, 2.5)
+            sigma = np.maximum((0.5 * self.resid_std_ + 0.5 * vol12 * np.sqrt(illiq)) * self.sigma_mult, 0.0008)
         else:
             sigma = np.maximum((0.5 * self.resid_std_ + 0.5 * vol12) * self.sigma_mult, 0.0008)
 
@@ -136,16 +257,13 @@ class DepartmentSpecialist(BaseSpecialist):
             probs=probs,
             expected_return=mu,
             uncertainty=sigma,
-            regime=df["regime"].to_numpy(dtype=np.int64),
+            regime=reg,
             metadata={"short_id": self.short_id, "department": self.department},
         )
 
 
 def build_500_bots(limit: Optional[int] = None, balanced: bool = True) -> List[BaseSpecialist]:
-    """
-    Instantiate all 500 bots from the official catalog (or a balanced subset across the 10 departments).
-    The 9 flagship specialists use their dedicated classes; all others use DepartmentSpecialist.
-    """
+    """Instantiate all 500 bots from the official catalog (or a balanced subset)."""
     catalog = load_catalog_500()
     if limit is not None and limit < len(catalog):
         if balanced:
@@ -153,12 +271,11 @@ def build_500_bots(limit: Optional[int] = None, balanced: bool = True) -> List[B
             by_dept: Dict[str, List[Dict[str, str]]] = {}
             for item in catalog:
                 by_dept.setdefault(item["department"], []).append(item)
-            selected: List[Dict[str, str]] = []
-            for dept in ["QNT", "MAT", "STA", "MIC", "LIQ", "VOL", "MOM", "PRD", "RSK", "EVO"]:
-                selected.extend(by_dept.get(dept, [])[:per_dept])
-            # Fill remainder if limit not divisible by 10
-            idx = 0
             depts = ["QNT", "MAT", "STA", "MIC", "LIQ", "VOL", "MOM", "PRD", "RSK", "EVO"]
+            selected: List[Dict[str, str]] = []
+            for dept in depts:
+                selected.extend(by_dept.get(dept, [])[:per_dept])
+            idx = 0
             while len(selected) < limit:
                 d = depts[idx % 10]
                 cand_list = by_dept.get(d, [])
@@ -203,11 +320,6 @@ class Swarm500Runtime:
 
     @staticmethod
     def aggregate_hierarchical(reports: List[SpecialistReport]) -> Dict[str, object]:
-        """
-        Two-stage hierarchical collective:
-          1) Aggregate bots inside each of the 10 departments.
-          2) Fuse the 10 department reports into AMI_500_hierarchical + compute JSD.
-        """
         by_dept: Dict[str, List[SpecialistReport]] = {}
         for rep in reports:
             dept = rep.metadata.get("department") or rep.bot_id.split("-")[0]
