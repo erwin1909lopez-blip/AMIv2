@@ -12,7 +12,7 @@ from sklearn.linear_model import LogisticRegression
 
 from .collective import equal_weight_pool
 from .contracts import SpecialistReport, jensen_shannon_divergence, normalize_probs
-from .data_intelligence import FEATURE_COLS
+from .data_intelligence import FEATURE_COLS, MULTIMODAL_FEATURE_COLS
 from .specialists import (
     ARRidgeSpecialist,
     BaseSpecialist,
@@ -42,16 +42,16 @@ FLAGSHIP_BUILDERS = {
 }
 
 DEPT_FEATURE_POOLS: Dict[str, List[str]] = {
-    "QNT": ["ret_1", "ret_3", "ret_6", "ret_12", "zscore_20", "zscore_60", "ema_diff_12_48"],
-    "MAT": ["ret_1", "ret_3", "zscore_20", "vol_ratio", "skew_24", "ema_diff_12_48"],
-    "STA": ["ret_1", "ret_3", "ret_6", "vol_12", "vol_48", "skew_24", "zscore_20"],
-    "MIC": ["clv", "body_ratio", "range_pct", "ret_1", "vol_12"],
-    "LIQ": ["amihud_illiq", "obv_slope", "vol_z_20", "ret_1", "ret_3"],
+    "QNT": ["ret_1", "ret_3", "ret_6", "ret_12", "zscore_20", "zscore_60", "ema_diff_12_48", "funding_rate_bps", "basis_bps"],
+    "MAT": ["ret_1", "ret_3", "zscore_20", "vol_ratio", "skew_24", "ema_diff_12_48", "cross_corr_24"],
+    "STA": ["ret_1", "ret_3", "ret_6", "vol_12", "vol_48", "skew_24", "zscore_20", "cross_ret_1"],
+    "MIC": ["clv", "body_ratio", "range_pct", "ret_1", "taker_buy_ratio", "trade_intensity_z", "spread_bps", "book_imbalance"],
+    "LIQ": ["amihud_illiq", "obv_slope", "vol_z_20", "ret_1", "taker_buy_ratio", "book_imbalance", "spread_bps"],
     "VOL": ["parkinson_vol", "vol_of_vol", "vol_ratio", "vol_12", "vol_48", "range_pct"],
-    "MOM": ["ret_3", "ret_6", "ret_12", "ret_24", "ema_diff_12_48", "vol_z_20"],
-    "PRD": FEATURE_COLS,
-    "RSK": ["downside_vol", "skew_24", "vol_ratio", "zscore_60", "range_pct"],
-    "EVO": ["ret_1", "ret_3", "zscore_20", "vol_ratio", "ema_diff_12_48", "clv", "obv_slope"],
+    "MOM": ["ret_3", "ret_6", "ret_12", "ret_24", "ema_diff_12_48", "vol_z_20", "taker_buy_ratio"],
+    "PRD": MULTIMODAL_FEATURE_COLS,
+    "RSK": ["downside_vol", "skew_24", "vol_ratio", "zscore_60", "range_pct", "funding_rate_bps", "basis_bps"],
+    "EVO": ["ret_1", "ret_3", "zscore_20", "vol_ratio", "ema_diff_12_48", "clv", "obv_slope", "taker_buy_ratio", "cross_ret_1"],
 }
 
 
