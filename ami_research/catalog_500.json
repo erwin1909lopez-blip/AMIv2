@@ -1,0 +1,3002 @@
+[
+  {
+    "bot_id": "QNT-001",
+    "department": "QNT",
+    "name": "Quant Returns",
+    "responsibility": "Especialista en quant returns dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-002",
+    "department": "QNT",
+    "name": "Quant Alpha",
+    "responsibility": "Especialista en quant alpha dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-003",
+    "department": "QNT",
+    "name": "Quant Factors",
+    "responsibility": "Especialista en quant factors dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-004",
+    "department": "QNT",
+    "name": "Quant Arbitrage",
+    "responsibility": "Especialista en quant arbitrage dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-005",
+    "department": "QNT",
+    "name": "Quant Pairs",
+    "responsibility": "Especialista en quant pairs dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-006",
+    "department": "QNT",
+    "name": "Quant Spread",
+    "responsibility": "Especialista en quant spread dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-007",
+    "department": "QNT",
+    "name": "Quant Regression",
+    "responsibility": "Especialista en quant regression dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-008",
+    "department": "QNT",
+    "name": "Quant Portfolio",
+    "responsibility": "Especialista en quant portfolio dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-009",
+    "department": "QNT",
+    "name": "Quant Allocation",
+    "responsibility": "Especialista en quant allocation dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-010",
+    "department": "QNT",
+    "name": "Quant Pricing",
+    "responsibility": "Especialista en quant pricing dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-011",
+    "department": "QNT",
+    "name": "Quant Carry",
+    "responsibility": "Especialista en quant carry dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-012",
+    "department": "QNT",
+    "name": "Quant Basis",
+    "responsibility": "Especialista en quant basis dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-013",
+    "department": "QNT",
+    "name": "Quant Funding",
+    "responsibility": "Especialista en quant funding dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-014",
+    "department": "QNT",
+    "name": "Quant Mean Reversion",
+    "responsibility": "Especialista en quant mean reversion dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-015",
+    "department": "QNT",
+    "name": "Quant Momentum",
+    "responsibility": "Especialista en quant momentum dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-016",
+    "department": "QNT",
+    "name": "Quant Trend",
+    "responsibility": "Especialista en quant trend dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-017",
+    "department": "QNT",
+    "name": "Quant Breakout",
+    "responsibility": "Especialista en quant breakout dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-018",
+    "department": "QNT",
+    "name": "Quant Rotation",
+    "responsibility": "Especialista en quant rotation dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-019",
+    "department": "QNT",
+    "name": "Quant Cross Asset",
+    "responsibility": "Especialista en quant cross asset dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-020",
+    "department": "QNT",
+    "name": "Quant Relative Value",
+    "responsibility": "Especialista en quant relative value dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-021",
+    "department": "QNT",
+    "name": "Quant Seasonality",
+    "responsibility": "Especialista en quant seasonality dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-022",
+    "department": "QNT",
+    "name": "Quant Cycles",
+    "responsibility": "Especialista en quant cycles dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-023",
+    "department": "QNT",
+    "name": "Quant Anomalies",
+    "responsibility": "Especialista en quant anomalies dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-024",
+    "department": "QNT",
+    "name": "Quant Efficiency",
+    "responsibility": "Especialista en quant efficiency dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-025",
+    "department": "QNT",
+    "name": "Quant Signal",
+    "responsibility": "Especialista en quant signal dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-026",
+    "department": "QNT",
+    "name": "Quant Signal Fusion",
+    "responsibility": "Especialista en quant signal fusion dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-027",
+    "department": "QNT",
+    "name": "Quant Signal Decay",
+    "responsibility": "Especialista en quant signal decay dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-028",
+    "department": "QNT",
+    "name": "Quant Regime",
+    "responsibility": "Especialista en quant regime dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-029",
+    "department": "QNT",
+    "name": "Quant Adaptive",
+    "responsibility": "Especialista en quant adaptive dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-030",
+    "department": "QNT",
+    "name": "Quant Conditional",
+    "responsibility": "Especialista en quant conditional dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-031",
+    "department": "QNT",
+    "name": "Quant Factor Timing",
+    "responsibility": "Especialista en quant factor timing dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-032",
+    "department": "QNT",
+    "name": "Quant Market Neutral",
+    "responsibility": "Especialista en quant market neutral dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-033",
+    "department": "QNT",
+    "name": "Quant Long Short",
+    "responsibility": "Especialista en quant long short dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-034",
+    "department": "QNT",
+    "name": "Quant Futures",
+    "responsibility": "Especialista en quant futures dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-035",
+    "department": "QNT",
+    "name": "Quant Perpetuals",
+    "responsibility": "Especialista en quant perpetuals dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-036",
+    "department": "QNT",
+    "name": "Quant Options",
+    "responsibility": "Especialista en quant options dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-037",
+    "department": "QNT",
+    "name": "Quant Correlation",
+    "responsibility": "Especialista en quant correlation dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-038",
+    "department": "QNT",
+    "name": "Quant Covariance",
+    "responsibility": "Especialista en quant covariance dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-039",
+    "department": "QNT",
+    "name": "Quant Cointegration",
+    "responsibility": "Especialista en quant cointegration dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-040",
+    "department": "QNT",
+    "name": "Quant Dependence",
+    "responsibility": "Especialista en quant dependence dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-041",
+    "department": "QNT",
+    "name": "Quant Forecast",
+    "responsibility": "Especialista en quant forecast dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-042",
+    "department": "QNT",
+    "name": "Quant Scenario",
+    "responsibility": "Especialista en quant scenario dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-043",
+    "department": "QNT",
+    "name": "Quant Stress",
+    "responsibility": "Especialista en quant stress dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-044",
+    "department": "QNT",
+    "name": "Quant Execution Cost",
+    "responsibility": "Especialista en quant execution cost dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-045",
+    "department": "QNT",
+    "name": "Quant Performance",
+    "responsibility": "Especialista en quant performance dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-046",
+    "department": "QNT",
+    "name": "Quant Attribution",
+    "responsibility": "Especialista en quant attribution dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-047",
+    "department": "QNT",
+    "name": "Quant Strategy",
+    "responsibility": "Especialista en quant strategy dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-048",
+    "department": "QNT",
+    "name": "Quant Strategy Validator",
+    "responsibility": "Especialista en quant strategy validator dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-049",
+    "department": "QNT",
+    "name": "Quant Strategy Selector",
+    "responsibility": "Especialista en quant strategy selector dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "QNT-050",
+    "department": "QNT",
+    "name": "Quant Research",
+    "responsibility": "Especialista en quant research dentro del dominio de finanzas cuantitativas."
+  },
+  {
+    "bot_id": "MAT-001",
+    "department": "MAT",
+    "name": "Linear Algebra",
+    "responsibility": "Especialista en linear algebra dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-002",
+    "department": "MAT",
+    "name": "Matrix Operations",
+    "responsibility": "Especialista en matrix operations dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-003",
+    "department": "MAT",
+    "name": "Vector Analysis",
+    "responsibility": "Especialista en vector analysis dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-004",
+    "department": "MAT",
+    "name": "Calculus",
+    "responsibility": "Especialista en calculus dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-005",
+    "department": "MAT",
+    "name": "Integral Calculus",
+    "responsibility": "Especialista en integral calculus dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-006",
+    "department": "MAT",
+    "name": "Differential Equations",
+    "responsibility": "Especialista en differential equations dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-007",
+    "department": "MAT",
+    "name": "Optimization",
+    "responsibility": "Especialista en optimization dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-008",
+    "department": "MAT",
+    "name": "Convex Optimization",
+    "responsibility": "Especialista en convex optimization dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-009",
+    "department": "MAT",
+    "name": "Nonlinear Optimization",
+    "responsibility": "Especialista en nonlinear optimization dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-010",
+    "department": "MAT",
+    "name": "Numerical Methods",
+    "responsibility": "Especialista en numerical methods dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-011",
+    "department": "MAT",
+    "name": "Numerical Stability",
+    "responsibility": "Especialista en numerical stability dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-012",
+    "department": "MAT",
+    "name": "Numerical Integration",
+    "responsibility": "Especialista en numerical integration dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-013",
+    "department": "MAT",
+    "name": "Root Finding",
+    "responsibility": "Especialista en root finding dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-014",
+    "department": "MAT",
+    "name": "Probability Mathematics",
+    "responsibility": "Especialista en probability mathematics dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-015",
+    "department": "MAT",
+    "name": "Stochastic Processes",
+    "responsibility": "Especialista en stochastic processes dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-016",
+    "department": "MAT",
+    "name": "Markov Chains",
+    "responsibility": "Especialista en markov chains dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-017",
+    "department": "MAT",
+    "name": "Stochastic Calculus",
+    "responsibility": "Especialista en stochastic calculus dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-018",
+    "department": "MAT",
+    "name": "Brownian Models",
+    "responsibility": "Especialista en brownian models dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-019",
+    "department": "MAT",
+    "name": "Dynamic Systems",
+    "responsibility": "Especialista en dynamic systems dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-020",
+    "department": "MAT",
+    "name": "Chaos Analysis",
+    "responsibility": "Especialista en chaos analysis dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-021",
+    "department": "MAT",
+    "name": "Graph Theory",
+    "responsibility": "Especialista en graph theory dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-022",
+    "department": "MAT",
+    "name": "Network Mathematics",
+    "responsibility": "Especialista en network mathematics dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-023",
+    "department": "MAT",
+    "name": "Information Theory",
+    "responsibility": "Especialista en information theory dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-024",
+    "department": "MAT",
+    "name": "Entropy Analysis",
+    "responsibility": "Especialista en entropy analysis dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-025",
+    "department": "MAT",
+    "name": "Fourier Analysis",
+    "responsibility": "Especialista en fourier analysis dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-026",
+    "department": "MAT",
+    "name": "Wavelet Analysis",
+    "responsibility": "Especialista en wavelet analysis dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-027",
+    "department": "MAT",
+    "name": "Spectral Analysis",
+    "responsibility": "Especialista en spectral analysis dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-028",
+    "department": "MAT",
+    "name": "Time Frequency",
+    "responsibility": "Especialista en time frequency dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-029",
+    "department": "MAT",
+    "name": "Geometry",
+    "responsibility": "Especialista en geometry dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-030",
+    "department": "MAT",
+    "name": "Topology",
+    "responsibility": "Especialista en topology dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-031",
+    "department": "MAT",
+    "name": "Combinatorics",
+    "responsibility": "Especialista en combinatorics dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-032",
+    "department": "MAT",
+    "name": "Discrete Mathematics",
+    "responsibility": "Especialista en discrete mathematics dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-033",
+    "department": "MAT",
+    "name": "Number Theory",
+    "responsibility": "Especialista en number theory dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-034",
+    "department": "MAT",
+    "name": "Functional Analysis",
+    "responsibility": "Especialista en functional analysis dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-035",
+    "department": "MAT",
+    "name": "Variational Methods",
+    "responsibility": "Especialista en variational methods dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-036",
+    "department": "MAT",
+    "name": "Constraint Solver",
+    "responsibility": "Especialista en constraint solver dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-037",
+    "department": "MAT",
+    "name": "Game Theory",
+    "responsibility": "Especialista en game theory dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-038",
+    "department": "MAT",
+    "name": "Decision Mathematics",
+    "responsibility": "Especialista en decision mathematics dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-039",
+    "department": "MAT",
+    "name": "Optimal Control",
+    "responsibility": "Especialista en optimal control dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-040",
+    "department": "MAT",
+    "name": "Operations Research",
+    "responsibility": "Especialista en operations research dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-041",
+    "department": "MAT",
+    "name": "Multiobjective Optimization",
+    "responsibility": "Especialista en multiobjective optimization dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-042",
+    "department": "MAT",
+    "name": "Robust Optimization",
+    "responsibility": "Especialista en robust optimization dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-043",
+    "department": "MAT",
+    "name": "Sensitivity Mathematics",
+    "responsibility": "Especialista en sensitivity mathematics dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-044",
+    "department": "MAT",
+    "name": "Approximation Theory",
+    "responsibility": "Especialista en approximation theory dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-045",
+    "department": "MAT",
+    "name": "Symbolic Mathematics",
+    "responsibility": "Especialista en symbolic mathematics dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-046",
+    "department": "MAT",
+    "name": "Formula Discovery",
+    "responsibility": "Especialista en formula discovery dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-047",
+    "department": "MAT",
+    "name": "Equation Discovery",
+    "responsibility": "Especialista en equation discovery dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-048",
+    "department": "MAT",
+    "name": "Mathematical Verification",
+    "responsibility": "Especialista en mathematical verification dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-049",
+    "department": "MAT",
+    "name": "Mathematical Research",
+    "responsibility": "Especialista en mathematical research dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "MAT-050",
+    "department": "MAT",
+    "name": "Mathematical Innovation",
+    "responsibility": "Especialista en mathematical innovation dentro del dominio de matemáticas."
+  },
+  {
+    "bot_id": "STA-001",
+    "department": "STA",
+    "name": "Descriptive Statistics",
+    "responsibility": "Especialista en descriptive statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-002",
+    "department": "STA",
+    "name": "Inferential Statistics",
+    "responsibility": "Especialista en inferential statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-003",
+    "department": "STA",
+    "name": "Bayesian Statistics",
+    "responsibility": "Especialista en bayesian statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-004",
+    "department": "STA",
+    "name": "Frequentist Statistics",
+    "responsibility": "Especialista en frequentist statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-005",
+    "department": "STA",
+    "name": "Probability Estimation",
+    "responsibility": "Especialista en probability estimation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-006",
+    "department": "STA",
+    "name": "Distribution Analysis",
+    "responsibility": "Especialista en distribution analysis dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-007",
+    "department": "STA",
+    "name": "Tail Statistics",
+    "responsibility": "Especialista en tail statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-008",
+    "department": "STA",
+    "name": "Extreme Value",
+    "responsibility": "Especialista en extreme value dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-009",
+    "department": "STA",
+    "name": "Hypothesis Testing",
+    "responsibility": "Especialista en hypothesis testing dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-010",
+    "department": "STA",
+    "name": "Statistical Significance",
+    "responsibility": "Especialista en statistical significance dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-011",
+    "department": "STA",
+    "name": "Confidence Intervals",
+    "responsibility": "Especialista en confidence intervals dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-012",
+    "department": "STA",
+    "name": "Parameter Estimation",
+    "responsibility": "Especialista en parameter estimation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-013",
+    "department": "STA",
+    "name": "Maximum Likelihood",
+    "responsibility": "Especialista en maximum likelihood dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-014",
+    "department": "STA",
+    "name": "Bayesian Updating",
+    "responsibility": "Especialista en bayesian updating dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-015",
+    "department": "STA",
+    "name": "Sequential Statistics",
+    "responsibility": "Especialista en sequential statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-016",
+    "department": "STA",
+    "name": "Online Statistics",
+    "responsibility": "Especialista en online statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-017",
+    "department": "STA",
+    "name": "Change Point",
+    "responsibility": "Especialista en change point dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-018",
+    "department": "STA",
+    "name": "Structural Break",
+    "responsibility": "Especialista en structural break dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-019",
+    "department": "STA",
+    "name": "Outlier Detection",
+    "responsibility": "Especialista en outlier detection dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-020",
+    "department": "STA",
+    "name": "Data Quality",
+    "responsibility": "Especialista en data quality dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-021",
+    "department": "STA",
+    "name": "Missing Data",
+    "responsibility": "Especialista en missing data dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-022",
+    "department": "STA",
+    "name": "Noise Estimation",
+    "responsibility": "Especialista en noise estimation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-023",
+    "department": "STA",
+    "name": "Signal Detection",
+    "responsibility": "Especialista en signal detection dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-024",
+    "department": "STA",
+    "name": "Autocorrelation",
+    "responsibility": "Especialista en autocorrelation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-025",
+    "department": "STA",
+    "name": "Partial Correlation",
+    "responsibility": "Especialista en partial correlation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-026",
+    "department": "STA",
+    "name": "Cross Correlation",
+    "responsibility": "Especialista en cross correlation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-027",
+    "department": "STA",
+    "name": "Dependence Statistics",
+    "responsibility": "Especialista en dependence statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-028",
+    "department": "STA",
+    "name": "Copula Models",
+    "responsibility": "Especialista en copula models dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-029",
+    "department": "STA",
+    "name": "Bootstrap",
+    "responsibility": "Especialista en bootstrap dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-030",
+    "department": "STA",
+    "name": "Jackknife",
+    "responsibility": "Especialista en jackknife dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-031",
+    "department": "STA",
+    "name": "Monte Carlo Statistics",
+    "responsibility": "Especialista en monte carlo statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-032",
+    "department": "STA",
+    "name": "Resampling",
+    "responsibility": "Especialista en resampling dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-033",
+    "department": "STA",
+    "name": "Robust Statistics",
+    "responsibility": "Especialista en robust statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-034",
+    "department": "STA",
+    "name": "Nonparametric Statistics",
+    "responsibility": "Especialista en nonparametric statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-035",
+    "department": "STA",
+    "name": "Multivariate Statistics",
+    "responsibility": "Especialista en multivariate statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-036",
+    "department": "STA",
+    "name": "Time Series Statistics",
+    "responsibility": "Especialista en time series statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-037",
+    "department": "STA",
+    "name": "Survival Analysis",
+    "responsibility": "Especialista en survival analysis dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-038",
+    "department": "STA",
+    "name": "Hazard Models",
+    "responsibility": "Especialista en hazard models dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-039",
+    "department": "STA",
+    "name": "Regime Statistics",
+    "responsibility": "Especialista en regime statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-040",
+    "department": "STA",
+    "name": "Forecast Calibration",
+    "responsibility": "Especialista en forecast calibration dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-041",
+    "department": "STA",
+    "name": "Forecast Evaluation",
+    "responsibility": "Especialista en forecast evaluation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-042",
+    "department": "STA",
+    "name": "Error Decomposition",
+    "responsibility": "Especialista en error decomposition dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-043",
+    "department": "STA",
+    "name": "Statistical Learning",
+    "responsibility": "Especialista en statistical learning dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-044",
+    "department": "STA",
+    "name": "Experimental Design",
+    "responsibility": "Especialista en experimental design dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-045",
+    "department": "STA",
+    "name": "Causal Statistics",
+    "responsibility": "Especialista en causal statistics dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-046",
+    "department": "STA",
+    "name": "Variance Analysis",
+    "responsibility": "Especialista en variance analysis dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-047",
+    "department": "STA",
+    "name": "Sampling Theory",
+    "responsibility": "Especialista en sampling theory dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-048",
+    "department": "STA",
+    "name": "Model Selection",
+    "responsibility": "Especialista en model selection dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-049",
+    "department": "STA",
+    "name": "Statistical Validation",
+    "responsibility": "Especialista en statistical validation dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "STA-050",
+    "department": "STA",
+    "name": "Statistical Research",
+    "responsibility": "Especialista en statistical research dentro del dominio de estadística."
+  },
+  {
+    "bot_id": "MIC-001",
+    "department": "MIC",
+    "name": "Order Book",
+    "responsibility": "Especialista en order book dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-002",
+    "department": "MIC",
+    "name": "Order Book Depth",
+    "responsibility": "Especialista en order book depth dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-003",
+    "department": "MIC",
+    "name": "Bid Ask Spread",
+    "responsibility": "Especialista en bid ask spread dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-004",
+    "department": "MIC",
+    "name": "Order Imbalance",
+    "responsibility": "Especialista en order imbalance dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-005",
+    "department": "MIC",
+    "name": "Trade Flow",
+    "responsibility": "Especialista en trade flow dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-006",
+    "department": "MIC",
+    "name": "Aggressor Flow",
+    "responsibility": "Especialista en aggressor flow dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-007",
+    "department": "MIC",
+    "name": "Market Impact",
+    "responsibility": "Especialista en market impact dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-008",
+    "department": "MIC",
+    "name": "Price Impact",
+    "responsibility": "Especialista en price impact dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-009",
+    "department": "MIC",
+    "name": "Order Flow Imbalance",
+    "responsibility": "Especialista en order flow imbalance dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-010",
+    "department": "MIC",
+    "name": "Trade Intensity",
+    "responsibility": "Especialista en trade intensity dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-011",
+    "department": "MIC",
+    "name": "Trade Size",
+    "responsibility": "Especialista en trade size dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-012",
+    "department": "MIC",
+    "name": "Large Trades",
+    "responsibility": "Especialista en large trades dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-013",
+    "department": "MIC",
+    "name": "Block Trades",
+    "responsibility": "Especialista en block trades dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-014",
+    "department": "MIC",
+    "name": "Hidden Liquidity",
+    "responsibility": "Especialista en hidden liquidity dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-015",
+    "department": "MIC",
+    "name": "Iceberg Detection",
+    "responsibility": "Especialista en iceberg detection dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-016",
+    "department": "MIC",
+    "name": "Spoofing Patterns",
+    "responsibility": "Especialista en spoofing patterns dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-017",
+    "department": "MIC",
+    "name": "Layering Patterns",
+    "responsibility": "Especialista en layering patterns dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-018",
+    "department": "MIC",
+    "name": "Queue Position",
+    "responsibility": "Especialista en queue position dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-019",
+    "department": "MIC",
+    "name": "Queue Dynamics",
+    "responsibility": "Especialista en queue dynamics dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-020",
+    "department": "MIC",
+    "name": "Order Cancellation",
+    "responsibility": "Especialista en order cancellation dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-021",
+    "department": "MIC",
+    "name": "Order Modification",
+    "responsibility": "Especialista en order modification dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-022",
+    "department": "MIC",
+    "name": "Order Arrival",
+    "responsibility": "Especialista en order arrival dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-023",
+    "department": "MIC",
+    "name": "Market Making",
+    "responsibility": "Especialista en market making dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-024",
+    "department": "MIC",
+    "name": "Bid Pressure",
+    "responsibility": "Especialista en bid pressure dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-025",
+    "department": "MIC",
+    "name": "Ask Pressure",
+    "responsibility": "Especialista en ask pressure dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-026",
+    "department": "MIC",
+    "name": "Microprice",
+    "responsibility": "Especialista en microprice dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-027",
+    "department": "MIC",
+    "name": "Price Discovery",
+    "responsibility": "Especialista en price discovery dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-028",
+    "department": "MIC",
+    "name": "Tick Dynamics",
+    "responsibility": "Especialista en tick dynamics dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-029",
+    "department": "MIC",
+    "name": "Trade Clustering",
+    "responsibility": "Especialista en trade clustering dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-030",
+    "department": "MIC",
+    "name": "Execution Probability",
+    "responsibility": "Especialista en execution probability dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-031",
+    "department": "MIC",
+    "name": "Slippage Micro",
+    "responsibility": "Especialista en slippage micro dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-032",
+    "department": "MIC",
+    "name": "Spread Dynamics",
+    "responsibility": "Especialista en spread dynamics dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-033",
+    "department": "MIC",
+    "name": "Depth Dynamics",
+    "responsibility": "Especialista en depth dynamics dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-034",
+    "department": "MIC",
+    "name": "Liquidity Vacuums",
+    "responsibility": "Especialista en liquidity vacuums dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-035",
+    "department": "MIC",
+    "name": "Order Book Resilience",
+    "responsibility": "Especialista en order book resilience dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-036",
+    "department": "MIC",
+    "name": "Market Fragmentation",
+    "responsibility": "Especialista en market fragmentation dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-037",
+    "department": "MIC",
+    "name": "Cross Exchange Flow",
+    "responsibility": "Especialista en cross exchange flow dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-038",
+    "department": "MIC",
+    "name": "Exchange Latency",
+    "responsibility": "Especialista en exchange latency dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-039",
+    "department": "MIC",
+    "name": "Trade Reversal",
+    "responsibility": "Especialista en trade reversal dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-040",
+    "department": "MIC",
+    "name": "Short Term Pressure",
+    "responsibility": "Especialista en short term pressure dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-041",
+    "department": "MIC",
+    "name": "Auction Dynamics",
+    "responsibility": "Especialista en auction dynamics dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-042",
+    "department": "MIC",
+    "name": "Opening Dynamics",
+    "responsibility": "Especialista en opening dynamics dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-043",
+    "department": "MIC",
+    "name": "Closing Dynamics",
+    "responsibility": "Especialista en closing dynamics dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-044",
+    "department": "MIC",
+    "name": "Liquidation Flow",
+    "responsibility": "Especialista en liquidation flow dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-045",
+    "department": "MIC",
+    "name": "Stop Clusters",
+    "responsibility": "Especialista en stop clusters dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-046",
+    "department": "MIC",
+    "name": "Market Toxicity",
+    "responsibility": "Especialista en market toxicity dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-047",
+    "department": "MIC",
+    "name": "Informed Flow",
+    "responsibility": "Especialista en informed flow dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-048",
+    "department": "MIC",
+    "name": "Microstructure Regime",
+    "responsibility": "Especialista en microstructure regime dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-049",
+    "department": "MIC",
+    "name": "Microstructure Forecast",
+    "responsibility": "Especialista en microstructure forecast dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "MIC-050",
+    "department": "MIC",
+    "name": "Microstructure Research",
+    "responsibility": "Especialista en microstructure research dentro del dominio de microestructura."
+  },
+  {
+    "bot_id": "LIQ-001",
+    "department": "LIQ",
+    "name": "Total Volume",
+    "responsibility": "Especialista en total volume dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-002",
+    "department": "LIQ",
+    "name": "Buy Volume",
+    "responsibility": "Especialista en buy volume dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-003",
+    "department": "LIQ",
+    "name": "Sell Volume",
+    "responsibility": "Especialista en sell volume dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-004",
+    "department": "LIQ",
+    "name": "Volume Delta",
+    "responsibility": "Especialista en volume delta dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-005",
+    "department": "LIQ",
+    "name": "Cumulative Delta",
+    "responsibility": "Especialista en cumulative delta dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-006",
+    "department": "LIQ",
+    "name": "Relative Volume",
+    "responsibility": "Especialista en relative volume dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-007",
+    "department": "LIQ",
+    "name": "Volume Profile",
+    "responsibility": "Especialista en volume profile dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-008",
+    "department": "LIQ",
+    "name": "Volume Distribution",
+    "responsibility": "Especialista en volume distribution dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-009",
+    "department": "LIQ",
+    "name": "Volume Clusters",
+    "responsibility": "Especialista en volume clusters dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-010",
+    "department": "LIQ",
+    "name": "Volume Anomalies",
+    "responsibility": "Especialista en volume anomalies dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-011",
+    "department": "LIQ",
+    "name": "Volume Momentum",
+    "responsibility": "Especialista en volume momentum dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-012",
+    "department": "LIQ",
+    "name": "Volume Acceleration",
+    "responsibility": "Especialista en volume acceleration dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-013",
+    "department": "LIQ",
+    "name": "Volume Exhaustion",
+    "responsibility": "Especialista en volume exhaustion dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-014",
+    "department": "LIQ",
+    "name": "Liquidity Depth",
+    "responsibility": "Especialista en liquidity depth dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-015",
+    "department": "LIQ",
+    "name": "Liquidity Concentration",
+    "responsibility": "Especialista en liquidity concentration dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-016",
+    "department": "LIQ",
+    "name": "Liquidity Imbalance",
+    "responsibility": "Especialista en liquidity imbalance dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-017",
+    "department": "LIQ",
+    "name": "Liquidity Migration",
+    "responsibility": "Especialista en liquidity migration dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-018",
+    "department": "LIQ",
+    "name": "Liquidity Recovery",
+    "responsibility": "Especialista en liquidity recovery dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-019",
+    "department": "LIQ",
+    "name": "Liquidity Withdrawal",
+    "responsibility": "Especialista en liquidity withdrawal dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-020",
+    "department": "LIQ",
+    "name": "Liquidity Supply",
+    "responsibility": "Especialista en liquidity supply dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-021",
+    "department": "LIQ",
+    "name": "Liquidity Demand",
+    "responsibility": "Especialista en liquidity demand dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-022",
+    "department": "LIQ",
+    "name": "Liquidity Gaps",
+    "responsibility": "Especialista en liquidity gaps dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-023",
+    "department": "LIQ",
+    "name": "Liquidity Zones",
+    "responsibility": "Especialista en liquidity zones dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-024",
+    "department": "LIQ",
+    "name": "Liquidity Mapping",
+    "responsibility": "Especialista en liquidity mapping dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-025",
+    "department": "LIQ",
+    "name": "Capital Flow",
+    "responsibility": "Especialista en capital flow dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-026",
+    "department": "LIQ",
+    "name": "Money Flow",
+    "responsibility": "Especialista en money flow dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-027",
+    "department": "LIQ",
+    "name": "Accumulation",
+    "responsibility": "Especialista en accumulation dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-028",
+    "department": "LIQ",
+    "name": "Distribution",
+    "responsibility": "Especialista en distribution dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-029",
+    "department": "LIQ",
+    "name": "Volume Price Relation",
+    "responsibility": "Especialista en volume price relation dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-030",
+    "department": "LIQ",
+    "name": "Volume Spread Analysis",
+    "responsibility": "Especialista en volume spread analysis dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-031",
+    "department": "LIQ",
+    "name": "On Balance Volume",
+    "responsibility": "Especialista en on balance volume dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-032",
+    "department": "LIQ",
+    "name": "Money Flow Index",
+    "responsibility": "Especialista en money flow index dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-033",
+    "department": "LIQ",
+    "name": "Chaikin Flow",
+    "responsibility": "Especialista en chaikin flow dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-034",
+    "department": "LIQ",
+    "name": "VWAP Dynamics",
+    "responsibility": "Especialista en vwap dynamics dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-035",
+    "department": "LIQ",
+    "name": "Anchored VWAP",
+    "responsibility": "Especialista en anchored vwap dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-036",
+    "department": "LIQ",
+    "name": "Volume Weighted Returns",
+    "responsibility": "Especialista en volume weighted returns dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-037",
+    "department": "LIQ",
+    "name": "Participation Rate",
+    "responsibility": "Especialista en participation rate dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-038",
+    "department": "LIQ",
+    "name": "Trade Frequency",
+    "responsibility": "Especialista en trade frequency dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-039",
+    "department": "LIQ",
+    "name": "Liquidity Cost",
+    "responsibility": "Especialista en liquidity cost dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-040",
+    "department": "LIQ",
+    "name": "Liquidity Stress",
+    "responsibility": "Especialista en liquidity stress dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-041",
+    "department": "LIQ",
+    "name": "Liquidity Forecast",
+    "responsibility": "Especialista en liquidity forecast dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-042",
+    "department": "LIQ",
+    "name": "Volume Forecast",
+    "responsibility": "Especialista en volume forecast dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-043",
+    "department": "LIQ",
+    "name": "Volume Regimes",
+    "responsibility": "Especialista en volume regimes dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-044",
+    "department": "LIQ",
+    "name": "Liquidity Regimes",
+    "responsibility": "Especialista en liquidity regimes dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-045",
+    "department": "LIQ",
+    "name": "Cross Asset Liquidity",
+    "responsibility": "Especialista en cross asset liquidity dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-046",
+    "department": "LIQ",
+    "name": "Exchange Liquidity",
+    "responsibility": "Especialista en exchange liquidity dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-047",
+    "department": "LIQ",
+    "name": "Futures Liquidity",
+    "responsibility": "Especialista en futures liquidity dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-048",
+    "department": "LIQ",
+    "name": "Spot Liquidity",
+    "responsibility": "Especialista en spot liquidity dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-049",
+    "department": "LIQ",
+    "name": "Liquidity Validation",
+    "responsibility": "Especialista en liquidity validation dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "LIQ-050",
+    "department": "LIQ",
+    "name": "Liquidity Research",
+    "responsibility": "Especialista en liquidity research dentro del dominio de liquidez y volumen."
+  },
+  {
+    "bot_id": "VOL-001",
+    "department": "VOL",
+    "name": "Historical Volatility",
+    "responsibility": "Especialista en historical volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-002",
+    "department": "VOL",
+    "name": "Realized Volatility",
+    "responsibility": "Especialista en realized volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-003",
+    "department": "VOL",
+    "name": "Implied Volatility",
+    "responsibility": "Especialista en implied volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-004",
+    "department": "VOL",
+    "name": "Intraday Volatility",
+    "responsibility": "Especialista en intraday volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-005",
+    "department": "VOL",
+    "name": "Range Volatility",
+    "responsibility": "Especialista en range volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-006",
+    "department": "VOL",
+    "name": "Parkinson Volatility",
+    "responsibility": "Especialista en parkinson volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-007",
+    "department": "VOL",
+    "name": "Garman Klass",
+    "responsibility": "Especialista en garman klass dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-008",
+    "department": "VOL",
+    "name": "Rogers Satchell",
+    "responsibility": "Especialista en rogers satchell dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-009",
+    "department": "VOL",
+    "name": "Yang Zhang",
+    "responsibility": "Especialista en yang zhang dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-010",
+    "department": "VOL",
+    "name": "GARCH",
+    "responsibility": "Especialista en garch dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-011",
+    "department": "VOL",
+    "name": "EGARCH",
+    "responsibility": "Especialista en egarch dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-012",
+    "department": "VOL",
+    "name": "GJR GARCH",
+    "responsibility": "Especialista en gjr garch dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-013",
+    "department": "VOL",
+    "name": "Stochastic Volatility",
+    "responsibility": "Especialista en stochastic volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-014",
+    "department": "VOL",
+    "name": "Volatility Clustering",
+    "responsibility": "Especialista en volatility clustering dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-015",
+    "department": "VOL",
+    "name": "Volatility Persistence",
+    "responsibility": "Especialista en volatility persistence dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-016",
+    "department": "VOL",
+    "name": "Volatility Mean Reversion",
+    "responsibility": "Especialista en volatility mean reversion dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-017",
+    "department": "VOL",
+    "name": "Volatility Momentum",
+    "responsibility": "Especialista en volatility momentum dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-018",
+    "department": "VOL",
+    "name": "Volatility Breakout",
+    "responsibility": "Especialista en volatility breakout dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-019",
+    "department": "VOL",
+    "name": "Volatility Compression",
+    "responsibility": "Especialista en volatility compression dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-020",
+    "department": "VOL",
+    "name": "Volatility Expansion",
+    "responsibility": "Especialista en volatility expansion dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-021",
+    "department": "VOL",
+    "name": "Volatility Surface",
+    "responsibility": "Especialista en volatility surface dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-022",
+    "department": "VOL",
+    "name": "Volatility Term Structure",
+    "responsibility": "Especialista en volatility term structure dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-023",
+    "department": "VOL",
+    "name": "Volatility Skew",
+    "responsibility": "Especialista en volatility skew dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-024",
+    "department": "VOL",
+    "name": "Volatility Smile",
+    "responsibility": "Especialista en volatility smile dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-025",
+    "department": "VOL",
+    "name": "Volatility Risk Premium",
+    "responsibility": "Especialista en volatility risk premium dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-026",
+    "department": "VOL",
+    "name": "Volatility Forecast",
+    "responsibility": "Especialista en volatility forecast dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-027",
+    "department": "VOL",
+    "name": "Volatility Regime",
+    "responsibility": "Especialista en volatility regime dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-028",
+    "department": "VOL",
+    "name": "Volatility Transition",
+    "responsibility": "Especialista en volatility transition dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-029",
+    "department": "VOL",
+    "name": "Volatility Shock",
+    "responsibility": "Especialista en volatility shock dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-030",
+    "department": "VOL",
+    "name": "Volatility Contagion",
+    "responsibility": "Especialista en volatility contagion dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-031",
+    "department": "VOL",
+    "name": "Jump Detection",
+    "responsibility": "Especialista en jump detection dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-032",
+    "department": "VOL",
+    "name": "Jump Diffusion",
+    "responsibility": "Especialista en jump diffusion dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-033",
+    "department": "VOL",
+    "name": "Extreme Volatility",
+    "responsibility": "Especialista en extreme volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-034",
+    "department": "VOL",
+    "name": "Tail Risk",
+    "responsibility": "Especialista en tail risk dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-035",
+    "department": "VOL",
+    "name": "Downside Volatility",
+    "responsibility": "Especialista en downside volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-036",
+    "department": "VOL",
+    "name": "Upside Volatility",
+    "responsibility": "Especialista en upside volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-037",
+    "department": "VOL",
+    "name": "Volatility Asymmetry",
+    "responsibility": "Especialista en volatility asymmetry dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-038",
+    "department": "VOL",
+    "name": "Volatility Correlation",
+    "responsibility": "Especialista en volatility correlation dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-039",
+    "department": "VOL",
+    "name": "Cross Asset Volatility",
+    "responsibility": "Especialista en cross asset volatility dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-040",
+    "department": "VOL",
+    "name": "Volatility Surface Fitting",
+    "responsibility": "Especialista en volatility surface fitting dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-041",
+    "department": "VOL",
+    "name": "Volatility Normalization",
+    "responsibility": "Especialista en volatility normalization dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-042",
+    "department": "VOL",
+    "name": "Volatility Decomposition",
+    "responsibility": "Especialista en volatility decomposition dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-043",
+    "department": "VOL",
+    "name": "Volatility Filtering",
+    "responsibility": "Especialista en volatility filtering dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-044",
+    "department": "VOL",
+    "name": "Volatility Smoothing",
+    "responsibility": "Especialista en volatility smoothing dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-045",
+    "department": "VOL",
+    "name": "Volatility Anomalies",
+    "responsibility": "Especialista en volatility anomalies dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-046",
+    "department": "VOL",
+    "name": "Volatility Stress",
+    "responsibility": "Especialista en volatility stress dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-047",
+    "department": "VOL",
+    "name": "Volatility Scenario",
+    "responsibility": "Especialista en volatility scenario dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-048",
+    "department": "VOL",
+    "name": "Volatility Calibration",
+    "responsibility": "Especialista en volatility calibration dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-049",
+    "department": "VOL",
+    "name": "Volatility Validation",
+    "responsibility": "Especialista en volatility validation dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "VOL-050",
+    "department": "VOL",
+    "name": "Volatility Research",
+    "responsibility": "Especialista en volatility research dentro del dominio de volatilidad."
+  },
+  {
+    "bot_id": "MOM-001",
+    "department": "MOM",
+    "name": "Price Momentum",
+    "responsibility": "Especialista en price momentum dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-002",
+    "department": "MOM",
+    "name": "Short Momentum",
+    "responsibility": "Especialista en short momentum dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-003",
+    "department": "MOM",
+    "name": "Medium Momentum",
+    "responsibility": "Especialista en medium momentum dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-004",
+    "department": "MOM",
+    "name": "Long Momentum",
+    "responsibility": "Especialista en long momentum dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-005",
+    "department": "MOM",
+    "name": "Trend Detection",
+    "responsibility": "Especialista en trend detection dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-006",
+    "department": "MOM",
+    "name": "Trend Strength",
+    "responsibility": "Especialista en trend strength dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-007",
+    "department": "MOM",
+    "name": "Trend Persistence",
+    "responsibility": "Especialista en trend persistence dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-008",
+    "department": "MOM",
+    "name": "Trend Acceleration",
+    "responsibility": "Especialista en trend acceleration dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-009",
+    "department": "MOM",
+    "name": "Trend Deceleration",
+    "responsibility": "Especialista en trend deceleration dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-010",
+    "department": "MOM",
+    "name": "Trend Exhaustion",
+    "responsibility": "Especialista en trend exhaustion dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-011",
+    "department": "MOM",
+    "name": "Trend Reversal",
+    "responsibility": "Especialista en trend reversal dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-012",
+    "department": "MOM",
+    "name": "Trend Continuation",
+    "responsibility": "Especialista en trend continuation dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-013",
+    "department": "MOM",
+    "name": "Trend Breakout",
+    "responsibility": "Especialista en trend breakout dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-014",
+    "department": "MOM",
+    "name": "Trend Structure",
+    "responsibility": "Especialista en trend structure dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-015",
+    "department": "MOM",
+    "name": "Market Direction",
+    "responsibility": "Especialista en market direction dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-016",
+    "department": "MOM",
+    "name": "Directional Probability",
+    "responsibility": "Especialista en directional probability dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-017",
+    "department": "MOM",
+    "name": "Relative Strength",
+    "responsibility": "Especialista en relative strength dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-018",
+    "department": "MOM",
+    "name": "RSI Analysis",
+    "responsibility": "Especialista en rsi analysis dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-019",
+    "department": "MOM",
+    "name": "MACD Analysis",
+    "responsibility": "Especialista en macd analysis dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-020",
+    "department": "MOM",
+    "name": "Moving Average Systems",
+    "responsibility": "Especialista en moving average systems dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-021",
+    "department": "MOM",
+    "name": "Adaptive Averages",
+    "responsibility": "Especialista en adaptive averages dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-022",
+    "department": "MOM",
+    "name": "Trend Filters",
+    "responsibility": "Especialista en trend filters dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-023",
+    "department": "MOM",
+    "name": "Momentum Filters",
+    "responsibility": "Especialista en momentum filters dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-024",
+    "department": "MOM",
+    "name": "Multi Timeframe Trend",
+    "responsibility": "Especialista en multi timeframe trend dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-025",
+    "department": "MOM",
+    "name": "Multi Timeframe Momentum",
+    "responsibility": "Especialista en multi timeframe momentum dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-026",
+    "department": "MOM",
+    "name": "Price Structure",
+    "responsibility": "Especialista en price structure dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-027",
+    "department": "MOM",
+    "name": "Swing Detection",
+    "responsibility": "Especialista en swing detection dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-028",
+    "department": "MOM",
+    "name": "Higher Highs",
+    "responsibility": "Especialista en higher highs dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-029",
+    "department": "MOM",
+    "name": "Lower Lows",
+    "responsibility": "Especialista en lower lows dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-030",
+    "department": "MOM",
+    "name": "Support Resistance",
+    "responsibility": "Especialista en support resistance dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-031",
+    "department": "MOM",
+    "name": "Breakout Quality",
+    "responsibility": "Especialista en breakout quality dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-032",
+    "department": "MOM",
+    "name": "False Breakout",
+    "responsibility": "Especialista en false breakout dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-033",
+    "department": "MOM",
+    "name": "Pullback Detection",
+    "responsibility": "Especialista en pullback detection dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-034",
+    "department": "MOM",
+    "name": "Retracement Analysis",
+    "responsibility": "Especialista en retracement analysis dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-035",
+    "department": "MOM",
+    "name": "Market Phases",
+    "responsibility": "Especialista en market phases dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-036",
+    "department": "MOM",
+    "name": "Accumulation Phases",
+    "responsibility": "Especialista en accumulation phases dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-037",
+    "department": "MOM",
+    "name": "Distribution Phases",
+    "responsibility": "Especialista en distribution phases dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-038",
+    "department": "MOM",
+    "name": "Range Detection",
+    "responsibility": "Especialista en range detection dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-039",
+    "department": "MOM",
+    "name": "Range Expansion",
+    "responsibility": "Especialista en range expansion dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-040",
+    "department": "MOM",
+    "name": "Trend Volatility",
+    "responsibility": "Especialista en trend volatility dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-041",
+    "department": "MOM",
+    "name": "Directional Change",
+    "responsibility": "Especialista en directional change dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-042",
+    "department": "MOM",
+    "name": "Momentum Divergence",
+    "responsibility": "Especialista en momentum divergence dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-043",
+    "department": "MOM",
+    "name": "Price Divergence",
+    "responsibility": "Especialista en price divergence dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-044",
+    "department": "MOM",
+    "name": "Oscillator Analysis",
+    "responsibility": "Especialista en oscillator analysis dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-045",
+    "department": "MOM",
+    "name": "Trend Classification",
+    "responsibility": "Especialista en trend classification dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-046",
+    "department": "MOM",
+    "name": "Trend Forecast",
+    "responsibility": "Especialista en trend forecast dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-047",
+    "department": "MOM",
+    "name": "Momentum Forecast",
+    "responsibility": "Especialista en momentum forecast dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-048",
+    "department": "MOM",
+    "name": "Trend Regime",
+    "responsibility": "Especialista en trend regime dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-049",
+    "department": "MOM",
+    "name": "Trend Validation",
+    "responsibility": "Especialista en trend validation dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "MOM-050",
+    "department": "MOM",
+    "name": "Momentum Research",
+    "responsibility": "Especialista en momentum research dentro del dominio de momentum y tendencias."
+  },
+  {
+    "bot_id": "PRD-001",
+    "department": "PRD",
+    "name": "Direction Forecast",
+    "responsibility": "Especialista en direction forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-002",
+    "department": "PRD",
+    "name": "Up Probability",
+    "responsibility": "Especialista en up probability dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-003",
+    "department": "PRD",
+    "name": "Down Probability",
+    "responsibility": "Especialista en down probability dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-004",
+    "department": "PRD",
+    "name": "Neutral Probability",
+    "responsibility": "Especialista en neutral probability dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-005",
+    "department": "PRD",
+    "name": "Return Forecast",
+    "responsibility": "Especialista en return forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-006",
+    "department": "PRD",
+    "name": "Price Forecast",
+    "responsibility": "Especialista en price forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-007",
+    "department": "PRD",
+    "name": "Range Forecast",
+    "responsibility": "Especialista en range forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-008",
+    "department": "PRD",
+    "name": "High Forecast",
+    "responsibility": "Especialista en high forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-009",
+    "department": "PRD",
+    "name": "Low Forecast",
+    "responsibility": "Especialista en low forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-010",
+    "department": "PRD",
+    "name": "Close Forecast",
+    "responsibility": "Especialista en close forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-011",
+    "department": "PRD",
+    "name": "Multi Horizon Forecast",
+    "responsibility": "Especialista en multi horizon forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-012",
+    "department": "PRD",
+    "name": "One Minute Forecast",
+    "responsibility": "Especialista en one minute forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-013",
+    "department": "PRD",
+    "name": "Five Minute Forecast",
+    "responsibility": "Especialista en five minute forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-014",
+    "department": "PRD",
+    "name": "Fifteen Minute Forecast",
+    "responsibility": "Especialista en fifteen minute forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-015",
+    "department": "PRD",
+    "name": "One Hour Forecast",
+    "responsibility": "Especialista en one hour forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-016",
+    "department": "PRD",
+    "name": "Four Hour Forecast",
+    "responsibility": "Especialista en four hour forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-017",
+    "department": "PRD",
+    "name": "Daily Forecast",
+    "responsibility": "Especialista en daily forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-018",
+    "department": "PRD",
+    "name": "Intraday Forecast",
+    "responsibility": "Especialista en intraday forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-019",
+    "department": "PRD",
+    "name": "Short Term Forecast",
+    "responsibility": "Especialista en short term forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-020",
+    "department": "PRD",
+    "name": "Medium Term Forecast",
+    "responsibility": "Especialista en medium term forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-021",
+    "department": "PRD",
+    "name": "Long Term Forecast",
+    "responsibility": "Especialista en long term forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-022",
+    "department": "PRD",
+    "name": "Breakout Probability",
+    "responsibility": "Especialista en breakout probability dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-023",
+    "department": "PRD",
+    "name": "Reversal Probability",
+    "responsibility": "Especialista en reversal probability dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-024",
+    "department": "PRD",
+    "name": "Continuation Probability",
+    "responsibility": "Especialista en continuation probability dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-025",
+    "department": "PRD",
+    "name": "Volatility Forecast",
+    "responsibility": "Especialista en volatility forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-026",
+    "department": "PRD",
+    "name": "Liquidity Forecast",
+    "responsibility": "Especialista en liquidity forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-027",
+    "department": "PRD",
+    "name": "Volume Forecast",
+    "responsibility": "Especialista en volume forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-028",
+    "department": "PRD",
+    "name": "Drawdown Forecast",
+    "responsibility": "Especialista en drawdown forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-029",
+    "department": "PRD",
+    "name": "Extreme Move Forecast",
+    "responsibility": "Especialista en extreme move forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-030",
+    "department": "PRD",
+    "name": "Price Distribution",
+    "responsibility": "Especialista en price distribution dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-031",
+    "department": "PRD",
+    "name": "Prediction Intervals",
+    "responsibility": "Especialista en prediction intervals dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-032",
+    "department": "PRD",
+    "name": "Prediction Calibration",
+    "responsibility": "Especialista en prediction calibration dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-033",
+    "department": "PRD",
+    "name": "Prediction Confidence",
+    "responsibility": "Especialista en prediction confidence dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-034",
+    "department": "PRD",
+    "name": "Prediction Uncertainty",
+    "responsibility": "Especialista en prediction uncertainty dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-035",
+    "department": "PRD",
+    "name": "Prediction Ensemble",
+    "responsibility": "Especialista en prediction ensemble dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-036",
+    "department": "PRD",
+    "name": "Expert Forecast Fusion",
+    "responsibility": "Especialista en expert forecast fusion dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-037",
+    "department": "PRD",
+    "name": "Regime Conditional Forecast",
+    "responsibility": "Especialista en regime conditional forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-038",
+    "department": "PRD",
+    "name": "Event Conditional Forecast",
+    "responsibility": "Especialista en event conditional forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-039",
+    "department": "PRD",
+    "name": "Cross Asset Forecast",
+    "responsibility": "Especialista en cross asset forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-040",
+    "department": "PRD",
+    "name": "BTC Forecast",
+    "responsibility": "Especialista en btc forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-041",
+    "department": "PRD",
+    "name": "ETH Forecast",
+    "responsibility": "Especialista en eth forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-042",
+    "department": "PRD",
+    "name": "BNB Forecast",
+    "responsibility": "Especialista en bnb forecast dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-043",
+    "department": "PRD",
+    "name": "Asset Generalization",
+    "responsibility": "Especialista en asset generalization dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-044",
+    "department": "PRD",
+    "name": "Forecast Adaptation",
+    "responsibility": "Especialista en forecast adaptation dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-045",
+    "department": "PRD",
+    "name": "Forecast Evaluation",
+    "responsibility": "Especialista en forecast evaluation dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-046",
+    "department": "PRD",
+    "name": "Forecast Ranking",
+    "responsibility": "Especialista en forecast ranking dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-047",
+    "department": "PRD",
+    "name": "Forecast Selection",
+    "responsibility": "Especialista en forecast selection dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-048",
+    "department": "PRD",
+    "name": "Forecast Failure Analysis",
+    "responsibility": "Especialista en forecast failure analysis dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-049",
+    "department": "PRD",
+    "name": "Forecast Robustness",
+    "responsibility": "Especialista en forecast robustness dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "PRD-050",
+    "department": "PRD",
+    "name": "Prediction Research",
+    "responsibility": "Especialista en prediction research dentro del dominio de predicción."
+  },
+  {
+    "bot_id": "RSK-001",
+    "department": "RSK",
+    "name": "Capital Risk",
+    "responsibility": "Especialista en capital risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-002",
+    "department": "RSK",
+    "name": "Position Sizing",
+    "responsibility": "Especialista en position sizing dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-003",
+    "department": "RSK",
+    "name": "Exposure Control",
+    "responsibility": "Especialista en exposure control dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-004",
+    "department": "RSK",
+    "name": "Leverage Control",
+    "responsibility": "Especialista en leverage control dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-005",
+    "department": "RSK",
+    "name": "Liquidation Risk",
+    "responsibility": "Especialista en liquidation risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-006",
+    "department": "RSK",
+    "name": "Margin Risk",
+    "responsibility": "Especialista en margin risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-007",
+    "department": "RSK",
+    "name": "Stop Loss Optimization",
+    "responsibility": "Especialista en stop loss optimization dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-008",
+    "department": "RSK",
+    "name": "Take Profit Optimization",
+    "responsibility": "Especialista en take profit optimization dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-009",
+    "department": "RSK",
+    "name": "Drawdown Control",
+    "responsibility": "Especialista en drawdown control dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-010",
+    "department": "RSK",
+    "name": "Maximum Loss",
+    "responsibility": "Especialista en maximum loss dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-011",
+    "department": "RSK",
+    "name": "Value at Risk",
+    "responsibility": "Especialista en value at risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-012",
+    "department": "RSK",
+    "name": "Expected Shortfall",
+    "responsibility": "Especialista en expected shortfall dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-013",
+    "department": "RSK",
+    "name": "Tail Risk Control",
+    "responsibility": "Especialista en tail risk control dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-014",
+    "department": "RSK",
+    "name": "Volatility Risk",
+    "responsibility": "Especialista en volatility risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-015",
+    "department": "RSK",
+    "name": "Liquidity Risk",
+    "responsibility": "Especialista en liquidity risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-016",
+    "department": "RSK",
+    "name": "Counterparty Risk",
+    "responsibility": "Especialista en counterparty risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-017",
+    "department": "RSK",
+    "name": "Exchange Risk",
+    "responsibility": "Especialista en exchange risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-018",
+    "department": "RSK",
+    "name": "Execution Risk",
+    "responsibility": "Especialista en execution risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-019",
+    "department": "RSK",
+    "name": "Slippage Risk",
+    "responsibility": "Especialista en slippage risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-020",
+    "department": "RSK",
+    "name": "Fee Risk",
+    "responsibility": "Especialista en fee risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-021",
+    "department": "RSK",
+    "name": "Funding Risk",
+    "responsibility": "Especialista en funding risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-022",
+    "department": "RSK",
+    "name": "Basis Risk",
+    "responsibility": "Especialista en basis risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-023",
+    "department": "RSK",
+    "name": "Correlation Risk",
+    "responsibility": "Especialista en correlation risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-024",
+    "department": "RSK",
+    "name": "Concentration Risk",
+    "responsibility": "Especialista en concentration risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-025",
+    "department": "RSK",
+    "name": "Portfolio Risk",
+    "responsibility": "Especialista en portfolio risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-026",
+    "department": "RSK",
+    "name": "Strategy Risk",
+    "responsibility": "Especialista en strategy risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-027",
+    "department": "RSK",
+    "name": "Model Risk",
+    "responsibility": "Especialista en model risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-028",
+    "department": "RSK",
+    "name": "Data Risk",
+    "responsibility": "Especialista en data risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-029",
+    "department": "RSK",
+    "name": "Operational Risk",
+    "responsibility": "Especialista en operational risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-030",
+    "department": "RSK",
+    "name": "System Failure Risk",
+    "responsibility": "Especialista en system failure risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-031",
+    "department": "RSK",
+    "name": "Network Risk",
+    "responsibility": "Especialista en network risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-032",
+    "department": "RSK",
+    "name": "Latency Risk",
+    "responsibility": "Especialista en latency risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-033",
+    "department": "RSK",
+    "name": "Regime Risk",
+    "responsibility": "Especialista en regime risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-034",
+    "department": "RSK",
+    "name": "Gap Risk",
+    "responsibility": "Especialista en gap risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-035",
+    "department": "RSK",
+    "name": "Overnight Risk",
+    "responsibility": "Especialista en overnight risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-036",
+    "department": "RSK",
+    "name": "Event Risk",
+    "responsibility": "Especialista en event risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-037",
+    "department": "RSK",
+    "name": "Macro Risk",
+    "responsibility": "Especialista en macro risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-038",
+    "department": "RSK",
+    "name": "Stress Testing",
+    "responsibility": "Especialista en stress testing dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-039",
+    "department": "RSK",
+    "name": "Scenario Risk",
+    "responsibility": "Especialista en scenario risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-040",
+    "department": "RSK",
+    "name": "Monte Carlo Risk",
+    "responsibility": "Especialista en monte carlo risk dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-041",
+    "department": "RSK",
+    "name": "Risk Budget",
+    "responsibility": "Especialista en risk budget dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-042",
+    "department": "RSK",
+    "name": "Risk Allocation",
+    "responsibility": "Especialista en risk allocation dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-043",
+    "department": "RSK",
+    "name": "Risk Aggregation",
+    "responsibility": "Especialista en risk aggregation dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-044",
+    "department": "RSK",
+    "name": "Risk Decomposition",
+    "responsibility": "Especialista en risk decomposition dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-045",
+    "department": "RSK",
+    "name": "Risk Monitoring",
+    "responsibility": "Especialista en risk monitoring dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-046",
+    "department": "RSK",
+    "name": "Emergency Control",
+    "responsibility": "Especialista en emergency control dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-047",
+    "department": "RSK",
+    "name": "Kill Switch",
+    "responsibility": "Especialista en kill switch dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-048",
+    "department": "RSK",
+    "name": "Risk Compliance",
+    "responsibility": "Especialista en risk compliance dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-049",
+    "department": "RSK",
+    "name": "Risk Validation",
+    "responsibility": "Especialista en risk validation dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "RSK-050",
+    "department": "RSK",
+    "name": "Risk Research",
+    "responsibility": "Especialista en risk research dentro del dominio de riesgo."
+  },
+  {
+    "bot_id": "EVO-001",
+    "department": "EVO",
+    "name": "Algorithm Research",
+    "responsibility": "Especialista en algorithm research dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-002",
+    "department": "EVO",
+    "name": "Algorithm Discovery",
+    "responsibility": "Especialista en algorithm discovery dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-003",
+    "department": "EVO",
+    "name": "Algorithm Generation",
+    "responsibility": "Especialista en algorithm generation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-004",
+    "department": "EVO",
+    "name": "Algorithm Mutation",
+    "responsibility": "Especialista en algorithm mutation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-005",
+    "department": "EVO",
+    "name": "Parameter Mutation",
+    "responsibility": "Especialista en parameter mutation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-006",
+    "department": "EVO",
+    "name": "Structural Mutation",
+    "responsibility": "Especialista en structural mutation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-007",
+    "department": "EVO",
+    "name": "Operational Mutation",
+    "responsibility": "Especialista en operational mutation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-008",
+    "department": "EVO",
+    "name": "Compositional Mutation",
+    "responsibility": "Especialista en compositional mutation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-009",
+    "department": "EVO",
+    "name": "Genetic Algorithms",
+    "responsibility": "Especialista en genetic algorithms dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-010",
+    "department": "EVO",
+    "name": "Differential Evolution",
+    "responsibility": "Especialista en differential evolution dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-011",
+    "department": "EVO",
+    "name": "Genetic Programming",
+    "responsibility": "Especialista en genetic programming dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-012",
+    "department": "EVO",
+    "name": "Symbolic Regression",
+    "responsibility": "Especialista en symbolic regression dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-013",
+    "department": "EVO",
+    "name": "Formula Discovery",
+    "responsibility": "Especialista en formula discovery dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-014",
+    "department": "EVO",
+    "name": "Rule Discovery",
+    "responsibility": "Especialista en rule discovery dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-015",
+    "department": "EVO",
+    "name": "Strategy Discovery",
+    "responsibility": "Especialista en strategy discovery dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-016",
+    "department": "EVO",
+    "name": "Hypothesis Generation",
+    "responsibility": "Especialista en hypothesis generation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-017",
+    "department": "EVO",
+    "name": "Hypothesis Testing",
+    "responsibility": "Especialista en hypothesis testing dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-018",
+    "department": "EVO",
+    "name": "Experiment Design",
+    "responsibility": "Especialista en experiment design dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-019",
+    "department": "EVO",
+    "name": "Experiment Scheduling",
+    "responsibility": "Especialista en experiment scheduling dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-020",
+    "department": "EVO",
+    "name": "Experiment Evaluation",
+    "responsibility": "Especialista en experiment evaluation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-021",
+    "department": "EVO",
+    "name": "Variant Generation",
+    "responsibility": "Especialista en variant generation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-022",
+    "department": "EVO",
+    "name": "Variant Selection",
+    "responsibility": "Especialista en variant selection dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-023",
+    "department": "EVO",
+    "name": "Variant Competition",
+    "responsibility": "Especialista en variant competition dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-024",
+    "department": "EVO",
+    "name": "Champion Selection",
+    "responsibility": "Especialista en champion selection dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-025",
+    "department": "EVO",
+    "name": "Challenger Testing",
+    "responsibility": "Especialista en challenger testing dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-026",
+    "department": "EVO",
+    "name": "Online Adaptation",
+    "responsibility": "Especialista en online adaptation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-027",
+    "department": "EVO",
+    "name": "Bayesian Optimization",
+    "responsibility": "Especialista en bayesian optimization dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-028",
+    "department": "EVO",
+    "name": "Hyperparameter Search",
+    "responsibility": "Especialista en hyperparameter search dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-029",
+    "department": "EVO",
+    "name": "Bandit Learning",
+    "responsibility": "Especialista en bandit learning dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-030",
+    "department": "EVO",
+    "name": "Reinforcement Research",
+    "responsibility": "Especialista en reinforcement research dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-031",
+    "department": "EVO",
+    "name": "Knowledge Transfer",
+    "responsibility": "Especialista en knowledge transfer dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-032",
+    "department": "EVO",
+    "name": "Knowledge Exchange",
+    "responsibility": "Especialista en knowledge exchange dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-033",
+    "department": "EVO",
+    "name": "Collaborative Learning",
+    "responsibility": "Especialista en collaborative learning dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-034",
+    "department": "EVO",
+    "name": "Collective Optimization",
+    "responsibility": "Especialista en collective optimization dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-035",
+    "department": "EVO",
+    "name": "Agent Cooperation",
+    "responsibility": "Especialista en agent cooperation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-036",
+    "department": "EVO",
+    "name": "Agent Competition",
+    "responsibility": "Especialista en agent competition dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-037",
+    "department": "EVO",
+    "name": "Agent Specialization",
+    "responsibility": "Especialista en agent specialization dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-038",
+    "department": "EVO",
+    "name": "Agent Reorganization",
+    "responsibility": "Especialista en agent reorganization dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-039",
+    "department": "EVO",
+    "name": "Memory Optimization",
+    "responsibility": "Especialista en memory optimization dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-040",
+    "department": "EVO",
+    "name": "Algorithm Compression",
+    "responsibility": "Especialista en algorithm compression dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-041",
+    "department": "EVO",
+    "name": "Computational Efficiency",
+    "responsibility": "Especialista en computational efficiency dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-042",
+    "department": "EVO",
+    "name": "GPU Optimization",
+    "responsibility": "Especialista en gpu optimization dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-043",
+    "department": "EVO",
+    "name": "CPU Optimization",
+    "responsibility": "Especialista en cpu optimization dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-044",
+    "department": "EVO",
+    "name": "Parallelization Research",
+    "responsibility": "Especialista en parallelization research dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-045",
+    "department": "EVO",
+    "name": "Algorithm Robustness",
+    "responsibility": "Especialista en algorithm robustness dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-046",
+    "department": "EVO",
+    "name": "Generalization Research",
+    "responsibility": "Especialista en generalization research dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-047",
+    "department": "EVO",
+    "name": "Overfitting Detection",
+    "responsibility": "Especialista en overfitting detection dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-048",
+    "department": "EVO",
+    "name": "Reproducibility",
+    "responsibility": "Especialista en reproducibility dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-049",
+    "department": "EVO",
+    "name": "Evolution Validation",
+    "responsibility": "Especialista en evolution validation dentro del dominio de investigación y evolución."
+  },
+  {
+    "bot_id": "EVO-050",
+    "department": "EVO",
+    "name": "Autonomous Research",
+    "responsibility": "Especialista en autonomous research dentro del dominio de investigación y evolución."
+  }
+]
