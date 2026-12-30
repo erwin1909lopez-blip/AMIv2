@@ -1,0 +1,29 @@
+{
+  "total_runtime_s": 260.12,
+  "sources": {
+    "BTCUSDT_15m": "binance_testnet",
+    "ETHUSDT_15m": "binance_testnet",
+    "BTCUSDT_1h": "binance_testnet",
+    "ETHUSDT_1h": "binance_testnet"
+  },
+  "audit_redundant_pairs": 8047,
+  "audit_redundant_bots": 491,
+  "evolution_bots": 500,
+  "evolution_promoted": 447,
+  "evolution_survived_oos": 439,
+  "evolution_survival_rate_pct": 98.21,
+  "evolution_cross_market_survival_pct": 61.09,
+  "hall_of_fame_count": 2,
+  "mean_brier_v20_oos": 0.667613,
+  "mean_brier_v21_oos": 0.664228,
+  "best_collective_strategy": "v2.1_10dept_simplex",
+  "best_collective_brier_oos": 0.662771,
+  "baseline_fixed_500_brier_oos": 0.679711,
+  "splits": {
+    "inner_train": 2492,
+    "cal_val": 826,
+    "evo_val": 944,
+    "meta_val": 707,
+    "oos_test": 945
+  }
+}

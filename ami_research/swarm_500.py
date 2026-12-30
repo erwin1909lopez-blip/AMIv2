@@ -139,7 +139,12 @@ class DepartmentSpecialist(BaseSpecialist):
 
         if self.department == "PRD":
             X = train_df[self.cols].to_numpy(dtype=np.float64)
-            self.clf_ = LogisticRegression(alpha=1.0 / self.logreg_c, max_iter=200)
+            import inspect
+            lr_params = inspect.signature(LogisticRegression.__init__).parameters
+            if "alpha" in lr_params:
+                self.clf_ = LogisticRegression(alpha=1.0 / self.logreg_c, max_iter=200)
+            else:
+                self.clf_ = LogisticRegression(C=self.logreg_c, max_iter=200)
             self.clf_.fit(X, y_cls)
             return self
 

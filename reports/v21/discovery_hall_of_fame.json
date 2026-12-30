@@ -1,0 +1,22 @@
+[
+  {
+    "bot_id": "STA-014_bayesian_nig",
+    "department": "STA",
+    "mechanism": "algorithmic_discovery",
+    "expr": "min2(geom_mean(0.362, vol_12), vol_12)",
+    "evo_brier": 0.6764611473988894,
+    "evo_gain_x1000": 4.064814588237264,
+    "depth": 3,
+    "nodes": 5
+  },
+  {
+    "bot_id": "STA-003_kalman_trend",
+    "department": "STA",
+    "mechanism": "algorithmic_discovery",
+    "expr": "min2(tanh(body_ratio), 0.276)",
+    "evo_brier": 0.6755686596796219,
+    "evo_gain_x1000": 2.0682437182284463,
+    "depth": 3,
+    "nodes": 4
+  }
+]
