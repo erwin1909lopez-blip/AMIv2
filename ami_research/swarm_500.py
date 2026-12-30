@@ -13,6 +13,7 @@ from sklearn.linear_model import LogisticRegression
 from .collective import equal_weight_pool
 from .contracts import SpecialistReport, jensen_shannon_divergence, normalize_probs
 from .data_intelligence import FEATURE_COLS, MULTIMODAL_FEATURE_COLS
+from .perspectives import apply_bot_subperspective, build_department_view
 from .specialists import (
     ARRidgeSpecialist,
     BaseSpecialist,
@@ -132,13 +133,23 @@ class DepartmentSpecialist(BaseSpecialist):
             return np.sign(obv) * np.sqrt(np.abs(obv)) * 0.25 - 0.25 * z20 / vr
         return np.tanh((df["ema_diff_12_48"].to_numpy(dtype=np.float64)) * 100.0) + 0.2 * clv
 
+    def _perspective_matrix(self, df: pd.DataFrame) -> np.ndarray:
+        view_df = build_department_view(df, self.department)
+        cols = list(view_df.columns)
+        if not hasattr(self, "persp_cols_") or not self.persp_cols_:
+            rng = np.random.default_rng(self.idx * 97 + sum(ord(c) for c in self.department))
+            k = min(len(cols), int(rng.integers(3, min(6, len(cols)) + 1)))
+            self.persp_cols_ = list(rng.choice(cols, size=k, replace=False))
+        X = view_df[self.persp_cols_].to_numpy(dtype=np.float64)
+        return apply_bot_subperspective(X, self.idx)
+
     def fit(self, train_df: pd.DataFrame) -> "DepartmentSpecialist":
         y = train_df["target_ret"].to_numpy(dtype=np.float64)
         y_cls = train_df["target_cls"].to_numpy(dtype=np.int64)
         self.deadband_ = float(np.quantile(np.abs(y), 0.33))
 
         if self.department == "PRD":
-            X = train_df[self.cols].to_numpy(dtype=np.float64)
+            X = self._perspective_matrix(train_df)
             self.clf_ = LogisticRegression(alpha=1.0 / self.logreg_c, max_iter=200)
             self.clf_.fit(X, y_cls)
             return self
@@ -164,7 +175,7 @@ class DepartmentSpecialist(BaseSpecialist):
             self.resid_std_ = float(max(np.std(y - sig * self.coef_[0]), 0.0008))
             return self
 
-        X = train_df[self.cols].to_numpy(dtype=np.float64)
+        X = self._perspective_matrix(train_df)
         if self.department == "STA":
             # Robust Huber-like 1-step IRLS downweighting extreme return spikes
             c0 = self._fit_ridge(X, y)
@@ -184,7 +195,7 @@ class DepartmentSpecialist(BaseSpecialist):
         reg = df["regime"].to_numpy(dtype=np.int64)
 
         if self.department == "PRD" and self.clf_ is not None:
-            X = df[self.cols].to_numpy(dtype=np.float64)
+            X = self._perspective_matrix(df)
             probs = normalize_probs(self.clf_.predict_proba(X))
             mu = (probs[:, 2] - probs[:, 0]) * 0.001
             return SpecialistReport(
@@ -198,11 +209,13 @@ class DepartmentSpecialist(BaseSpecialist):
             )
 
         if self.department == "MAT":
-            ret_1 = df["ret_1"].to_numpy(dtype=np.float64)
+            mat_view = build_department_view(df, "MAT")
+            fft_tilt = mat_view["mat_fft_hf_ratio"].to_numpy(dtype=np.float64)
+            harm_z = mat_view["mat_harmonic_z"].to_numpy(dtype=np.float64)
             probs = np.zeros((len(df), 3), dtype=np.float64)
             for i, r in enumerate(reg):
                 base = self.regime_probs_.get(int(r), self.global_probs_).copy()
-                tilt = 0.03 * self.gain_param * np.tanh(ret_1[i] / 0.003) * (1.0 if r == 1 else -0.5)
+                tilt = 0.03 * self.gain_param * (0.6 * harm_z[i] + 0.4 * fft_tilt[i]) * (1.0 if r == 1 else -0.5)
                 base[2] = max(0.01, base[2] + tilt)
                 base[0] = max(0.01, base[0] - tilt)
                 probs[i] = base / base.sum()
@@ -231,7 +244,7 @@ class DepartmentSpecialist(BaseSpecialist):
                 metadata={"short_id": self.short_id, "department": self.department},
             )
 
-        X = df[self.cols].to_numpy(dtype=np.float64)
+        X = self._perspective_matrix(df)
         mu = np.column_stack([np.ones(len(X)), X]) @ self.coef_
 
         if self.department == "VOL":
